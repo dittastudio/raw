@@ -42,7 +42,12 @@ useIntersectionObserver(
       return
     }
 
-    entry.isIntersecting ? drawAnimation.play() : drawAnimation.reverse()
+    if (entry.isIntersecting) {
+      drawAnimation.play()
+    }
+    else {
+      drawAnimation.reverse()
+    }
   },
   { threshold: 0, rootMargin: '0px 0px -10% 0px' },
 )

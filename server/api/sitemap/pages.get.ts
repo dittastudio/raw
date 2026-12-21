@@ -24,7 +24,7 @@ export default defineSitemapEventHandler(async () => {
     for await (const story of stories) {
       pages.push({
         loc: story.slug === 'home' ? '/' : `/${story.full_slug}`,
-        lastmod: story.updated_at,
+        lastmod: story.updated_at ?? undefined,
         _sitemap: 'pages',
       })
     }

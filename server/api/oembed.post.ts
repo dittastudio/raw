@@ -158,7 +158,7 @@ export default defineEventHandler(async (event) => {
 
     return {
       ...data,
-      html: iframe.toString(),
+      html: iframe.outerHTML,
     }
   }
 

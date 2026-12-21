@@ -8,7 +8,6 @@ const isSpa = process.env.IS_SPA === 'true'
 export default defineNuxtConfig({
   modules: [
     '@nuxtjs/seo',
-    '@nuxt/eslint',
     '@nuxt/image',
     '@regle/nuxt',
     '@pinia/nuxt',
@@ -46,7 +45,7 @@ export default defineNuxtConfig({
       ],
     },
   },
-  css: ['~/assets/css/app.css'],
+  css: ['@/assets/css/app.css'],
   vue: {
     compilerOptions: {
       isCustomElement: tag => tag.startsWith('mux-'),
@@ -148,13 +147,6 @@ export default defineNuxtConfig({
           routes.add(`/${link.slug}`)
         }
       }
-    },
-  },
-  eslint: {
-    config: {
-      standalone: false,
-      stylistic: true,
-      autoInit: false,
     },
   },
   image: {

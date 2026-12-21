@@ -20,13 +20,13 @@ It is a [Nuxt 4](https://nuxt.com) app that gets all of its content from [Storyb
 | Forms and validation | Regle on the client, Zod on the server |
 | CRM | GoHighLevel (newsletter sign-up and video data capture) |
 | SEO | `@nuxtjs/seo` (sitemaps, robots, meta, link checker) and `nuxt-gtag` (Google Analytics, loaded only after cookie consent) |
-| Tooling | ESLint (`@antfu/eslint-config`), Husky, Commitlint |
+| Tooling | Vite+ (`vp`: Oxlint, Oxfmt and git hooks), Commitlint |
 
 ## Getting started
 
 ### Prerequisites
 
-- Node.js: use a current release. The project is developed on Node 26.
+- Node.js 24 (24.15 or later). The version is set in `.nvmrc`, so `nvm use` picks it up.
 - Access to the RAW Storyblok space (ID `289672313529140`, EU region)
 - The environment values below. Ask a team member for them.
 
@@ -36,7 +36,7 @@ It is a [Nuxt 4](https://nuxt.com) app that gets all of its content from [Storyb
 npm install
 ```
 
-`postinstall` runs `nuxt prepare`, which generates `.nuxt/` (types and the ESLint config). `prepare` installs the Husky git hooks.
+`postinstall` runs `nuxt prepare`, which generates `.nuxt/` (types). `prepare` runs `vp config`, which installs the git hooks in `.vite-hooks/`.
 
 ### Environment variables
 
@@ -227,7 +227,7 @@ Netlify deploys the site. The build settings are managed in the Netlify UI. `net
 | `dev` | Start the Nuxt dev server on `0.0.0.0:3000` |
 | `dev:ssl` | HTTPS proxy from `:3010` to `:3000` (for the Storyblok Visual Editor) |
 | `build` / `generate` / `preview` | Production build, static generation and local preview |
-| `lint` / `lint:fix` | Run ESLint, or run it and auto-fix |
+| `lint` / `lint:fix` | Check linting, formatting and types with Vite+, or check and auto-fix |
 | `sb:login` / `sb:logout` / `sb:help` | Storyblok CLI authentication and help |
 | `sb:schema-*` | Schema init, validate, diff, push and rollback (see above) |
 | `sb:migrations-*` | Generate, dry-run, run and roll back content migrations |
@@ -237,14 +237,21 @@ Netlify deploys the site. The build settings are managed in the Netlify UI. `net
 
 ## Code style
 
-- ESLint handles both linting and formatting. Prettier is turned off, and `.vscode/settings.json` sets up ESLint fixes on save. Run `npm run lint:fix` before committing.
+- Vite+ handles linting (Oxlint) and formatting (Oxfmt), configured in `vite.config.ts`. A pre-commit hook checks and fixes staged files, and `.vscode/settings.json` formats on save.
+- Import with `@/` (app folder) or `@@/` (project root). `~/` imports are a lint error.
 - Components, composables and utils are auto-imported by Nuxt, so you do not need to import them.
 - Components are named by folder and file, e.g. `components/ui/Button.vue` becomes `<UiButton>`.
-- The `.storyblok/` folder is excluded from linting.
+- The `.storyblok/` folder is excluded from linting and formatting.
 
 ## Commit conventions
 
-This project uses [Commitlint](https://commitlint.js.org/) with the [Conventional Commits](https://www.conventionalcommits.org/) specification. A Husky `commit-msg` hook rejects messages that don't follow it.
+This project uses [Commitlint](https://commitlint.js.org/) with the [Conventional Commits](https://www.conventionalcommits.org/) specification. A `commit-msg` hook in `.vite-hooks/` rejects messages that don't follow it.
+
+If you cloned the project when it used Husky, switch the hooks over once:
+
+```bash
+git config --unset core.hooksPath && npx vp config
+```
 
 ### Format
 

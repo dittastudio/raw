@@ -140,7 +140,7 @@ const blockHelpers = <T extends { content: { blocks?: ContentTypeBlocks | null }
 
 const storyblokImage = (
   filename: string | null | undefined,
-  modifiers?: Partial<ImageModifiers> | undefined,
+  modifiers?: Partial<ImageModifiers>,
 ): string => {
   const image = useImage()
 
