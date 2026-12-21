@@ -119,10 +119,7 @@ const form = useTemplateRef('form')
         </div>
 
         <div class="grid-area-links">
-          <ul
-            v-if="links"
-            class="type-p flex flex-col gap-1"
-          >
+          <ul class="type-p flex flex-col gap-1">
             <li
               v-for="item in links"
               :key="item._uid"
@@ -133,6 +130,19 @@ const form = useTemplateRef('form')
               >
                 {{ item.title }}
               </StoryblokLink>
+            </li>
+
+            <li>
+              <!-- Explicit rel stops NuxtLink adding noreferrer, which would hide RAW as the referrer. -->
+              <NuxtLink
+                class="hover:opacity-60 transition-opacity duration-200 ease-out p-1 -m-1"
+                to="https://ditta.studio/"
+                target="_blank"
+                rel="nofollow"
+              >
+                Made by ditta
+                <span class="sr-only">(opens in a new tab)</span>
+              </NuxtLink>
             </li>
           </ul>
         </div>
