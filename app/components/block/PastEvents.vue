@@ -6,7 +6,7 @@ interface Props {
 }
 
 const { block } = defineProps<Props>()
-const storyblokApi = useStoryblokApi()
+const storyblokClient = useStoryblokClient()
 
 interface EventPost {
   uuid: string
@@ -20,21 +20,24 @@ interface EventPost {
 const { data: events } = await useAsyncData(() => `past-events`, async () => {
   const today = new Date().toISOString().split('T')[0] // Format: YYYY-MM-DD
 
-  const { data } = await storyblokApi.get('cdn/stories', {
-    page: 1,
-    per_page: 4,
-    sort_by: 'content.event_datetime:desc',
-    version: 'published',
-    excluding_fields: 'blocks,seo_title,seo_description,seo_image',
-    filter_query: {
-      __or: [
-        { component: { in: 'event' } },
-        { category: { in: 'events' } },
-      ],
-      event_datetime: {
-        lt_date: `${today} 00:01`, // Only events before today
+  const { data } = await storyblokClient.stories.list({
+    query: {
+      page: 1,
+      per_page: 4,
+      sort_by: 'content.event_datetime:desc',
+      version: 'published',
+      excluding_fields: 'blocks,seo_title,seo_description,seo_image',
+      filter_query: {
+        __or: [
+          { component: { in: 'event' } },
+          { category: { in: 'events' } },
+        ],
+        event_datetime: {
+          lt_date: `${today} 00:01`, // Only events before today
+        },
       },
     },
+    throwOnError: true,
   })
 
   return data.stories as StoryOf<'post'>[]

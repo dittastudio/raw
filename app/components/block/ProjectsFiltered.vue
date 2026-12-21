@@ -6,14 +6,19 @@ interface Props {
 }
 
 const { block } = defineProps<Props>()
-const storyblokApi = useStoryblokApi()
+const storyblokClient = useStoryblokClient()
 const route = useRoute()
 
-const { data: projectCategories } = await useAsyncData('project-categories', async () => await storyblokApi.get(`cdn/datasource_entries`, {
-  datasource: 'project-category',
-}))
+const { data: projectCategories } = await useAsyncData('project-categories', async () => {
+  const { data } = await storyblokClient.datasourceEntries.list({
+    query: { datasource: 'project-category' },
+    throwOnError: true,
+  })
 
-const categories = computed(() => projectCategories.value?.data.datasource_entries || [])
+  return data.datasource_entries
+})
+
+const categories = computed(() => projectCategories.value ?? [])
 
 const currentCategory = computed(() => {
   const query = Array.isArray(route.query.category) ? route.query.category[0] : route.query.category

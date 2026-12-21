@@ -1,7 +1,6 @@
-import type { ISbLink } from 'storyblok-js-client'
 import { fileURLToPath } from 'node:url'
+import { createApiClient } from '@storyblok/api-client'
 import tailwindcss from '@tailwindcss/vite'
-import StoryblokClient from 'storyblok-js-client'
 import svgLoader from 'vite-svg-loader'
 
 const isSpa = process.env.IS_SPA === 'true'
@@ -15,7 +14,8 @@ export default defineNuxtConfig({
     '@pinia/nuxt',
     'pinia-plugin-persistedstate/nuxt',
     'lenis/nuxt',
-    ['@storyblok/nuxt', { accessToken: process.env.NUXT_STORYBLOK_TOKEN, componentsDir: '' }],
+    // The client is created in app/plugins/storyblok.ts, so the module doesn't add its own.
+    ['@storyblok/nuxt', { enableSudoMode: true, componentsDir: '' }],
     ['nuxt-gtag', { id: 'G-P5WQCFSK22', initMode: 'manual' }],
   ],
   ssr: !isSpa,
@@ -130,18 +130,20 @@ export default defineNuxtConfig({
         return
       }
 
-      const storyblokApi = new StoryblokClient({
-        accessToken: process.env.NUXT_STORYBLOK_TOKEN,
+      const storyblokClient = createApiClient({
+        accessToken: process.env.NUXT_STORYBLOK_TOKEN ?? '',
         region: 'eu',
       })
 
-      const links: ISbLink[] = await storyblokApi.getAll('cdn/links', {
-        version: 'published',
-        starts_with: 'posts/',
-        per_page: 1000,
+      const links = storyblokClient.links.iterate({
+        query: {
+          version: 'published',
+          starts_with: 'posts/',
+          per_page: 1000,
+        },
       })
 
-      for (const link of links) {
+      for await (const link of links) {
         if (!link.is_folder && link.published) {
           routes.add(`/${link.slug}`)
         }

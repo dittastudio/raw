@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-import type { ISbStoriesParams } from '@storyblok/js'
 import type { Block, StoryOf } from '#storyblok-schema'
 
 interface Props {
@@ -7,14 +6,19 @@ interface Props {
 }
 
 const { block } = defineProps<Props>()
-const storyblokApi = useStoryblokApi()
+const storyblokClient = useStoryblokClient()
 const route = useRoute()
 
-const { data: postCategories } = await useAsyncData('post-categories', async () => await storyblokApi.get(`cdn/datasource_entries`, {
-  datasource: 'post-category',
-}))
+const { data: postCategories } = await useAsyncData('post-categories', async () => {
+  const { data } = await storyblokClient.datasourceEntries.list({
+    query: { datasource: 'post-category' },
+    throwOnError: true,
+  })
 
-const categories = computed(() => postCategories.value?.data.datasource_entries || [])
+  return data.datasource_entries
+})
+
+const categories = computed(() => postCategories.value ?? [])
 
 const currentCategory = computed(() => {
   const query = Array.isArray(route.query.category) ? route.query.category[0] : route.query.category
@@ -26,6 +30,8 @@ const currentPage = computed(() => {
   const num = Number(raw ?? 1)
   return Number.isFinite(num) && num > 0 ? num : 1
 })
+
+type StoriesQuery = NonNullable<NonNullable<Parameters<typeof storyblokClient.stories.list>[0]>['query']>
 
 interface Posts {
   uuid: string
@@ -54,7 +60,7 @@ const { data: postsPayload } = await useAsyncData(() => `posts-${currentCategory
 
   // Awful query hack below because we have both events as posts and events as an event content type.
 
-  let query = {} as ISbStoriesParams
+  let query = {} as StoriesQuery
 
   // All / no category.
   if (!currentCategory.value) {
@@ -109,7 +115,7 @@ const { data: postsPayload } = await useAsyncData(() => `posts-${currentCategory
     }
   }
 
-  const { data } = await storyblokApi.get('cdn/stories', query)
+  const { data } = await storyblokClient.stories.list({ query, throwOnError: true })
 
   return {
     stories: data.stories as StoryOf<'post'>[],
