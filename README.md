@@ -228,6 +228,7 @@ Netlify deploys the site. The build settings are managed in the Netlify UI. `net
 | `dev:ssl`                               | HTTPS proxy from `:3010` to `:3000` (for the Storyblok Visual Editor)                                    |
 | `build` / `generate` / `preview`        | Production build, static generation and local preview                                                    |
 | `lint` / `lint:fix`                     | Check linting, formatting and types with Vite+, or check and auto-fix                                    |
+| `typecheck`                             | Check types across the project, including Vue templates                                                  |
 | `sb:login` / `sb:logout` / `sb:help`    | Storyblok CLI authentication and help                                                                    |
 | `sb:schema-*`                           | Schema init, validate, diff, push and rollback (see above)                                               |
 | `sb:migrations-*`                       | Generate, dry-run, run and roll back content migrations                                                  |

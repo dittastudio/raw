@@ -28,7 +28,8 @@
     "lint": "vp check",
     "lint:fix": "vp check --fix",
     "nuke": "del-cli '.output' 'dist' '.nuxt' 'node_modules' 'package-lock.json'",
-    "prepare": "vp config"
+    "prepare": "vp config",
+    "typecheck": "nuxt typecheck"
   },
   "dependencies": {
     "@gohighlevel/api-client": "^3.1.1",
@@ -52,6 +53,7 @@
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
+    "@golar/vue": "^0.1.11",
     "@nuxt/image": "^2.2.1",
     "@nuxtjs/seo": "^6.2.1",
     "@storyblok/nuxt": "^12.0.0",
@@ -60,6 +62,7 @@
     "@total-typescript/ts-reset": "^0.6.1",
     "@types/node": "^26.6.12",
     "del-cli": "^8.0.1",
+    "golar": "^0.1.11",
     "postcss-nested": "^9.0.1",
     "storyblok": "^4.34.0",
     "tailwind-merge": "^3.7.3",

@@ -1,4 +1,4 @@
-import { parseHTML } from 'linkedom'
+import { DOMParser } from 'linkedom'
 
 interface Fields {
   url: string
@@ -81,7 +81,7 @@ const PROVIDERS: OEmbedProvider[] = [
   },
 ]
 
-export default defineEventHandler(async (event) => {
+export default defineEventHandler(async (event): Promise<OEmbedResponse & { html: string }> => {
   const body = (await readBody(event)) as Fields | undefined
 
   if (!body) {
@@ -138,8 +138,8 @@ export default defineEventHandler(async (event) => {
   }
 
   const data = (await response.json()) as OEmbedResponse
-  const parsed = parseHTML(data.html)
-  const iframe = parsed?.document.querySelector('iframe')
+  const document = new DOMParser().parseFromString(data.html ?? '', 'text/html')
+  const iframe = document.querySelector('iframe')
 
   if (iframe) {
     iframe.setAttribute('loading', 'lazy')
@@ -154,6 +154,6 @@ export default defineEventHandler(async (event) => {
 
   return {
     ...data,
-    html: data.html,
+    html: data.html ?? '',
   }
 })
