@@ -9,7 +9,9 @@ interface Props {
 const { block, name } = defineProps<Props>()
 
 const { data: oembed, error } = await useAsyncData(
-  () => `oembed-${block.url}`,
+  // Nuxt's prerender cache drops everything after a "?" in the key, so encode the URL.
+  // Otherwise every youtube.com/watch?v=... link shares one entry and shows the wrong video.
+  () => `oembed-${encodeURIComponent(block.url ?? '')}`,
   async () =>
     await $fetch('/api/oembed', {
       method: 'post',
