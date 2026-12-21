@@ -24,7 +24,7 @@ const { data: categories } = await useAsyncData('post-categories', async () => {
 const category = computed(() => {
   if (categories.value) {
     const postCategory = Array.isArray(story.content.category) ? story.content.category[0] : story.content.category
-    const entry = categories.value.find(entry => entry.value === postCategory)
+    const entry = categories.value.find((entry) => entry.value === postCategory)
     return entry ? entry.name : null
   }
 
@@ -140,12 +140,16 @@ const category = computed(() => {
               <UiMuxVideo
                 v-else-if="isMuxVideoAutoplayComponent(block) && block.video?.playbackId"
                 :playback-id="block.video.playbackId"
-                :poster="block.poster?.filename ? storyblokImage(block.poster.filename, {
-                  width: 1600,
-                  height: 900,
-                  format: 'webp',
-                  quality: 80,
-                }) : null"
+                :poster="
+                  block.poster?.filename
+                    ? storyblokImage(block.poster.filename, {
+                        width: 1600,
+                        height: 900,
+                        format: 'webp',
+                        quality: 80,
+                      })
+                    : null
+                "
                 playsinline
                 autoplay
                 muted
@@ -157,12 +161,16 @@ const category = computed(() => {
                 :name="block?.name"
                 :data-capture="block?.data_capture"
                 :playback-id="block.video.playbackId"
-                :poster="block.poster?.filename ? storyblokImage(block.poster.filename, {
-                  width: 1600,
-                  height: 900,
-                  format: 'webp',
-                  quality: 80,
-                }) : null"
+                :poster="
+                  block.poster?.filename
+                    ? storyblokImage(block.poster.filename, {
+                        width: 1600,
+                        height: 900,
+                        format: 'webp',
+                        quality: 80,
+                      })
+                    : null
+                "
                 playsinline
                 controls
               />

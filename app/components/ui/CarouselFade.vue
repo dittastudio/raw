@@ -19,12 +19,7 @@ interface Props<T> {
   autoplayInterval?: number
 }
 
-const {
-  items,
-  options = {},
-  autoplay = false,
-  autoplayInterval = 5000,
-} = defineProps<Props<T>>()
+const { items, options = {}, autoplay = false, autoplayInterval = 5000 } = defineProps<Props<T>>()
 
 const details = ref<TrackDetails>()
 const isInView = ref(false)
@@ -38,35 +33,38 @@ const autoplayControls: AutoplayControls = {
   stop: () => {},
 }
 
-const [container, slider] = useKeenSlider({
-  loop: false,
-  mode: 'snap',
-  disabled: !enabled.value,
-  defaultAnimation: {
-    duration: 500,
-  },
-  slides: items?.length || 0,
-  detailsChanged: (slider) => {
-    opacities.value = slider.track.details.slides.map((s: any) => s.portion)
-  },
-  created(slider) {
-    details.value = slider.track.details
+const [container, slider] = useKeenSlider(
+  {
+    loop: false,
+    mode: 'snap',
+    disabled: !enabled.value,
+    defaultAnimation: {
+      duration: 500,
+    },
+    slides: items?.length || 0,
+    detailsChanged: (slider) => {
+      opacities.value = slider.track.details.slides.map((s: any) => s.portion)
+    },
+    created(slider) {
+      details.value = slider.track.details
 
-    slider.on('detailsChanged', (s) => {
-      details.value = s.track.details
-    })
-  },
-  ...options,
-}, [
-  enabled.value ? getCarouselSwipeControlsPlugin() : () => {},
-  enabled.value
-    ? getCarouselAutoplayPlugin({
-        isActive: () => isAutoplayActive.value,
-        interval: () => autoplayInterval,
-        controls: autoplayControls,
+      slider.on('detailsChanged', (s) => {
+        details.value = s.track.details
       })
-    : () => {},
-])
+    },
+    ...options,
+  },
+  [
+    enabled.value ? getCarouselSwipeControlsPlugin() : () => {},
+    enabled.value
+      ? getCarouselAutoplayPlugin({
+          isActive: () => isAutoplayActive.value,
+          interval: () => autoplayInterval,
+          controls: autoplayControls,
+        })
+      : () => {},
+  ],
+)
 
 const next = () => {
   slider.value?.next()
@@ -134,9 +132,7 @@ onKeyStroke('ArrowRight', (e: KeyboardEvent) => {
         v-for="(item, index) in items"
         :key="index"
         class="ui-carousel-fade__slide shrink-0 w-full"
-        :class="[
-          opacities[index] === 1 ? 'pointer-events-auto' : 'pointer-events-none',
-        ]"
+        :class="[opacities[index] === 1 ? 'pointer-events-auto' : 'pointer-events-none']"
         :style="{ opacity: opacities[index] }"
       >
         <slot
@@ -159,7 +155,7 @@ onKeyStroke('ArrowRight', (e: KeyboardEvent) => {
 
 .ui-carousel-fade__slider {
   display: grid;
-  grid-template-areas: "stack";
+  grid-template-areas: 'stack';
 }
 
 .ui-carousel-fade__slide {

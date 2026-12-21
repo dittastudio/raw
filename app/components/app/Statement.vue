@@ -3,7 +3,7 @@ import type { MultilinkFieldValue, RichTextFieldValue } from '@storyblok/schema'
 import type { Block } from '#storyblok-schema'
 
 interface Props {
-  media?: (Block<'image'> | Block<'mux_video_autoplay'> | Block<'mux_video_player'>)
+  media?: Block<'image'> | Block<'mux_video_autoplay'> | Block<'mux_video_player'>
   statement?: RichTextFieldValue | null
   title?: string | null
   link?: MultilinkFieldValue | null
@@ -16,7 +16,12 @@ const { media, statement, title, link } = defineProps<Props>()
   <div class="relative isolate w-full bg-green text-offblack">
     <div class="absolute inset-0 -z-1">
       <NuxtImg
-        v-if="media && isImageComponent(media) && media.image?.filename && storyblokAssetType(media.image.filename) === 'image'"
+        v-if="
+          media &&
+          isImageComponent(media) &&
+          media.image?.filename &&
+          storyblokAssetType(media.image.filename) === 'image'
+        "
         class="block size-full object-cover"
         :src="media.image.filename"
         :alt="media.image.alt || statement || ''"
@@ -36,12 +41,16 @@ const { media, statement, title, link } = defineProps<Props>()
         v-else-if="media && isMuxVideoAutoplayComponent(media) && media.video?.playbackId"
         :playback-id="media.video.playbackId"
         :is-cover="true"
-        :poster="media.poster?.filename ? storyblokImage(media.poster.filename, {
-          width: 1600,
-          height: 900,
-          format: 'webp',
-          quality: 80,
-        }) : null"
+        :poster="
+          media.poster?.filename
+            ? storyblokImage(media.poster.filename, {
+                width: 1600,
+                height: 900,
+                format: 'webp',
+                quality: 80,
+              })
+            : null
+        "
         playsinline
         autoplay
         muted

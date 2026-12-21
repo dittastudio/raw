@@ -40,46 +40,52 @@ const autoplayControls: AutoplayControls = {
   stop: () => {},
 }
 
-const [container, slider] = useKeenSlider({
-  loop: false,
-  mode: 'snap',
-  dragSpeed: 1,
-  rubberband: true,
-  defaultAnimation: {
-    duration: 500,
-  },
-  slides: {
-    perView,
-    spacing,
-  },
-  created(slider) {
-    details.value = slider.track.details
-
-    slider.on('detailsChanged', (s) => {
-      details.value = s.track.details
-    })
-  },
-  ...options,
-}, [
-  getCarouselAutoplayPlugin({
-    isActive: () => isAutoplayActive.value,
-    interval: () => autoplayInterval,
-    controls: autoplayControls,
-  }),
-])
-
-watch(() => [perView, spacing], ([newPerView, newSpacing]) => {
-  slider.value?.update({
+const [container, slider] = useKeenSlider(
+  {
+    loop: false,
+    mode: 'snap',
+    dragSpeed: 1,
+    rubberband: true,
     defaultAnimation: {
       duration: 500,
     },
     slides: {
-      perView: newPerView,
-      spacing: newSpacing,
+      perView,
+      spacing,
+    },
+    created(slider) {
+      details.value = slider.track.details
+
+      slider.on('detailsChanged', (s) => {
+        details.value = s.track.details
+      })
     },
     ...options,
-  })
-})
+  },
+  [
+    getCarouselAutoplayPlugin({
+      isActive: () => isAutoplayActive.value,
+      interval: () => autoplayInterval,
+      controls: autoplayControls,
+    }),
+  ],
+)
+
+watch(
+  () => [perView, spacing],
+  ([newPerView, newSpacing]) => {
+    slider.value?.update({
+      defaultAnimation: {
+        duration: 500,
+      },
+      slides: {
+        perView: newPerView,
+        spacing: newSpacing,
+      },
+      ...options,
+    })
+  },
+)
 
 const next = () => {
   slider.value?.next()

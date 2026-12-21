@@ -55,94 +55,99 @@ interface PostsTransformInput {
 
 const perPage = 8
 
-const { data: postsPayload } = await useAsyncData(() => `posts-${currentCategory.value ?? 'all'}-${currentPage.value}`, async () => {
-  const requested = perPage * currentPage.value
+const { data: postsPayload } = await useAsyncData(
+  () => `posts-${currentCategory.value ?? 'all'}-${currentPage.value}`,
+  async () => {
+    const requested = perPage * currentPage.value
 
-  // Awful query hack below because we have both events as posts and events as an event content type.
+    // Awful query hack below because we have both events as posts and events as an event content type.
 
-  let query = {} as StoriesQuery
+    let query = {} as StoriesQuery
 
-  // All / no category.
-  if (!currentCategory.value) {
-    query = {
-      page: 1,
-      per_page: requested + 1,
-      sort_by: 'first_published_at:desc',
-      version: 'published',
-      excluding_fields: 'blocks,seo_title,seo_description,seo_image',
-      filter_query: {
-        component: {
-          in: 'post,event',
+    // All / no category.
+    if (!currentCategory.value) {
+      query = {
+        page: 1,
+        per_page: requested + 1,
+        sort_by: 'first_published_at:desc',
+        version: 'published',
+        excluding_fields: 'blocks,seo_title,seo_description,seo_image',
+        filter_query: {
+          component: {
+            in: 'post,event',
+          },
         },
-      },
+      }
     }
-  }
-  // Events combined.
-  else if (currentCategory.value.value === 'events') {
-    query = {
-      page: 1,
-      per_page: requested + 1,
-      sort_by: 'content.event_datetime:desc',
-      version: 'published',
-      excluding_fields: 'blocks,seo_title,seo_description,seo_image',
-      filter_query: {
-        __or: [
-          { component: { in: 'event' } },
-          { category: { in: 'events' } },
-        ],
-        event_datetime: {
-          is: 'not_empty',
+    // Events combined.
+    else if (currentCategory.value.value === 'events') {
+      query = {
+        page: 1,
+        per_page: requested + 1,
+        sort_by: 'content.event_datetime:desc',
+        version: 'published',
+        excluding_fields: 'blocks,seo_title,seo_description,seo_image',
+        filter_query: {
+          __or: [{ component: { in: 'event' } }, { category: { in: 'events' } }],
+          event_datetime: {
+            is: 'not_empty',
+          },
         },
-      },
+      }
     }
-  }
-  // Specific category.
-  else {
-    query = {
-      page: 1,
-      per_page: requested + 1,
-      sort_by: 'first_published_at:desc',
-      version: 'published',
-      excluding_fields: 'blocks,seo_title,seo_description,seo_image',
-      filter_query: {
-        component: {
-          in: 'post',
+    // Specific category.
+    else {
+      query = {
+        page: 1,
+        per_page: requested + 1,
+        sort_by: 'first_published_at:desc',
+        version: 'published',
+        excluding_fields: 'blocks,seo_title,seo_description,seo_image',
+        filter_query: {
+          component: {
+            in: 'post',
+          },
+          category: {
+            in: currentCategory.value?.value,
+          },
         },
-        category: {
-          in: currentCategory.value?.value,
-        },
-      },
+      }
     }
-  }
 
-  const { data } = await storyblokClient.stories.list({ query, throwOnError: true })
-
-  return {
-    stories: data.stories as StoryOf<'post'>[],
-    requested,
-  }
-}, {
-  transform: (input: PostsTransformInput): PostsPayload => {
-    const hasMore = input.stories.length > input.requested
-    const payload = hasMore ? input.stories.slice(0, -1) : input.stories
-
-    const posts = payload.map(post => ({
-      uuid: post.uuid,
-      name: post.name,
-      full_slug: post.full_slug,
-      first_published_at: post.first_published_at ?? undefined,
-      image: post.content.preview_image?.filename ? post.content.preview_image : post.content.hero?.filename ? post.content.hero : undefined,
-      category: post.content.category,
-      component: post.content.component,
-    }))
+    const { data } = await storyblokClient.stories.list({ query, throwOnError: true })
 
     return {
-      posts,
-      hasMore,
+      stories: data.stories as StoryOf<'post'>[],
+      requested,
     }
   },
-  watch: [currentCategory, currentPage],
-})
+  {
+    transform: (input: PostsTransformInput): PostsPayload => {
+      const hasMore = input.stories.length > input.requested
+      const payload = hasMore ? input.stories.slice(0, -1) : input.stories
+
+      const posts = payload.map((post) => ({
+        uuid: post.uuid,
+        name: post.name,
+        full_slug: post.full_slug,
+        first_published_at: post.first_published_at ?? undefined,
+        image: post.content.preview_image?.filename
+          ? post.content.preview_image
+          : post.content.hero?.filename
+            ? post.content.hero
+            : undefined,
+        category: post.content.category,
+        component: post.content.component,
+      }))
+
+      return {
+        posts,
+        hasMore,
+      }
+    },
+    watch: [currentCategory, currentPage],
+  },
+)
 
 const posts = computed(() => postsPayload.value?.posts ?? [])
 const hasMore = computed(() => postsPayload.value?.hasMore ?? false)
@@ -169,7 +174,7 @@ const hasMore = computed(() => postsPayload.value?.hasMore ?? false)
                 :key="applied.item?.name ?? 'all'"
                 class="type-display-28 wrapper-max"
               >
-                {{ applied.item?.name ? applied.item.name === 'All' ? 'All Posts' : applied.item.name : 'All Posts' }}
+                {{ applied.item?.name ? (applied.item.name === 'All' ? 'All Posts' : applied.item.name) : 'All Posts' }}
               </h2>
             </Transition>
 
@@ -219,7 +224,10 @@ const hasMore = computed(() => postsPayload.value?.hasMore ?? false)
                 <CardPost
                   :headline="post.name"
                   :slug="post.full_slug"
-                  :category="getCategoryEntry(post.category, categories)?.name || (post.component === 'event' ? 'Events' : undefined)"
+                  :category="
+                    getCategoryEntry(post.category, categories)?.name ||
+                    (post.component === 'event' ? 'Events' : undefined)
+                  "
                 >
                   <template #image>
                     <NuxtImg
@@ -253,9 +261,7 @@ const hasMore = computed(() => postsPayload.value?.hasMore ?? false)
                   query: { ...$route.query, page: ((Number($route.query.page) || 1) + 1).toString() },
                 }"
               >
-                <UiButton>
-                  Load more
-                </UiButton>
+                <UiButton> Load more </UiButton>
               </NuxtLink>
             </div>
           </div>

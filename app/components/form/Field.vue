@@ -6,12 +6,7 @@ interface Props {
   as?: string
 }
 
-const {
-  a11y = false,
-  id = null,
-  label = '',
-  as = 'label',
-} = defineProps<Props>()
+const { a11y = false, id = null, label = '', as = 'label' } = defineProps<Props>()
 
 defineOptions({
   inheritAttrs: false,

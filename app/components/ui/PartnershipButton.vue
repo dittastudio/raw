@@ -12,8 +12,8 @@ interface Props {
 
 const { theme } = defineProps<Props>()
 
-const themeTextClasses = computed(() => theme === 'dark' ? 'text-offblack' : 'text-offwhite')
-const themeBgClasses = computed(() => theme === 'dark' ? 'bg-offwhite' : 'bg-offblack')
+const themeTextClasses = computed(() => (theme === 'dark' ? 'text-offblack' : 'text-offwhite'))
+const themeBgClasses = computed(() => (theme === 'dark' ? 'bg-offwhite' : 'bg-offblack'))
 
 const logoElement = useTemplateRef('logoElement')
 const lineElement = useTemplateRef('lineElement')
@@ -44,8 +44,7 @@ useIntersectionObserver(
 
     if (entry.isIntersecting) {
       drawAnimation.play()
-    }
-    else {
+    } else {
       drawAnimation.reverse()
     }
   },
@@ -83,23 +82,10 @@ watchEffect(() => {
       @mousemove="onMouseMove"
     >
       <div
-        class="
-          mask-image
-          @container
-          size-full
-          flex
-          items-center
-          justify-between
-          text-[4.5cqi]
-          aspect-295/35
-          px-[7.5%]
-          pb-[0.5cqi]
-        "
+        class="mask-image @container size-full flex items-center justify-between text-[4.5cqi] aspect-295/35 px-[7.5%] pb-[0.5cqi]"
         :class="themeBgClasses"
       >
-        <div class="transform-gpu">
-          In partnership with <span class="sr-only">JAA Media</span>
-        </div>
+        <div class="transform-gpu">In partnership with <span class="sr-only">JAA Media</span></div>
 
         <div class="partner-button__cursor">
           <div class="partner-button__cursor-inner" />
@@ -108,14 +94,7 @@ watchEffect(() => {
 
       <svg
         ref="logoElement"
-        class="
-          absolute
-          top-[3.5cqi]
-          right-[4cqi]
-          w-[22cqi]
-          h-auto
-          aspect-65/34
-        "
+        class="absolute top-[3.5cqi] right-[4cqi] w-[22cqi] h-auto aspect-65/34"
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 198.2 104"
       >
@@ -134,7 +113,8 @@ watchEffect(() => {
           <path
             d="M77.2 3.5c-1.5 1.6-2.7 1-3.8.2-1.2-.8-1.6-2-1.2-3.7 2.3.4 4.5.5 5 3.5z"
             fill="currentColor"
-          /></g>
+          />
+        </g>
 
         <defs>
           <mask :id="maskId">
@@ -147,7 +127,8 @@ watchEffect(() => {
               stroke-linejoin="round"
               stroke-miterlimit="10"
               d="M74.6 12.5L68.8 56s-2.6 33.7-14.5 40.6-16.7 10.3-33.7-.9-17.2-27.4-17.9-34 11.2-13.5 21-15.2c9.8-1.7 52.2-9.8 57.9-12 5.7-2.2 15.7-1.8 21.1-12 2.1-2.3 3.7-3 5.8-2.5 0 0-8.3.3-11.1 12.6 3.3-1.6 7.5-5.4 8.5-6.8s3.8-3.8 6 .6 21.7 3.8 32-3.2c-.1 0-8 2.4-7.1 7.8 0-.1 8.4-.6 12.2-3.1 3.8-2.4 10.5.5 13.2 2 2.7 1.4 19.4 2 19.4 2s8.9-15.6-6.9-17.4S74.6 2.2 74.6 2.2s-19.4-4.4-4.3-8.5 133.3-10.5 124.9 36.1"
-            /></mask>
+            />
+          </mask>
         </defs>
       </svg>
     </div>
@@ -176,14 +157,8 @@ watchEffect(() => {
     outline: 1px solid transparent;
 
     .partner-button:hover & {
-      transform:
-        translate3d(
-          calc(var(--x) / var(--t) * 3px),
-          calc(var(--y) / var(--t) * 2px),
-          1rem
-        )
-        rotateX(calc(var(--y) / var(--t) * -1deg))
-        rotateY(calc(var(--x) / var(--t) * 1deg));
+      transform: translate3d(calc(var(--x) / var(--t) * 3px), calc(var(--y) / var(--t) * 2px), 1rem)
+        rotateX(calc(var(--y) / var(--t) * -1deg)) rotateY(calc(var(--x) / var(--t) * 1deg));
       transition: transform 0.3s var(--ease-out);
     }
   }

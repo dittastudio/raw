@@ -54,7 +54,9 @@ const outlineThemeClasses = computed(() => {
   return 'outline outline-current -outline-offset-1'
 })
 
-const mergedAttrs = useMergedAttrs('ui-button relative isolate inline-block align-top rounded-full select-none type-p p-1 -m-1')
+const mergedAttrs = useMergedAttrs(
+  'ui-button relative isolate inline-block align-top rounded-full select-none type-p p-1 -m-1',
+)
 </script>
 
 <template>
@@ -81,18 +83,7 @@ const mergedAttrs = useMergedAttrs('ui-button relative isolate inline-block alig
       </span>
 
       <span
-        class="
-        ui-button__inner
-        block
-        pointer-events-none
-        relative
-        z-1
-        px-5
-        pt-2
-        pb-2.25
-        rounded-full
-        overflow-hidden
-      "
+        class="ui-button__inner block pointer-events-none relative z-1 px-5 pt-2 pb-2.25 rounded-full overflow-hidden"
         :class="[
           {
             [getThemeClasses[theme]]: type === 'outline',
@@ -131,7 +122,7 @@ const mergedAttrs = useMergedAttrs('ui-button relative isolate inline-block alig
 
   a:active &::after,
   button:not(:disabled):active &::after,
-  [role="button"]:active &::after {
+  [role='button']:active &::after {
     opacity: 1;
   }
 }
@@ -159,7 +150,7 @@ const mergedAttrs = useMergedAttrs('ui-button relative isolate inline-block alig
 
   a:hover &,
   button:not(:disabled):hover &,
-  [role="button"]:hover & {
+  [role='button']:hover & {
     opacity: 0.3;
     transition: opacity 0.2s var(--ease-out);
   }
@@ -184,7 +175,7 @@ const mergedAttrs = useMergedAttrs('ui-button relative isolate inline-block alig
 
   a:hover &,
   button:not(:disabled):hover &,
-  [role="button"]:hover & {
+  [role='button']:hover & {
     opacity: 1;
     transition: opacity 0.2s var(--ease-out);
   }
@@ -207,7 +198,7 @@ const mergedAttrs = useMergedAttrs('ui-button relative isolate inline-block alig
 
   a:hover &,
   button:not(:disabled):hover &,
-  [role="button"]:hover & {
+  [role='button']:hover & {
     opacity: 1;
     transition: opacity 0.2s var(--ease-out);
 

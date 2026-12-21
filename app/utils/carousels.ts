@@ -32,8 +32,7 @@ export function getCarouselSwipeControlsPlugin() {
 
       if (e.deltaX > 0) {
         slider.prev()
-      }
-      else {
+      } else {
         slider.next()
       }
 

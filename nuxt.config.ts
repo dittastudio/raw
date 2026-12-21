@@ -31,7 +31,7 @@ export default defineNuxtConfig({
         { name: 'msapplication-TileColor', content: '#ffffff' },
         { name: 'theme-color', content: '#ffffff' },
         { name: 'apple-mobile-web-app-title', content: 'RAW' },
-        { 'http-equiv': 'content-language', 'content': 'en-GB' },
+        { 'http-equiv': 'content-language', content: 'en-GB' },
       ],
       link: [
         { rel: 'icon', href: '/favicon.ico', sizes: '32x32' },
@@ -48,7 +48,7 @@ export default defineNuxtConfig({
   css: ['@/assets/css/app.css'],
   vue: {
     compilerOptions: {
-      isCustomElement: tag => tag.startsWith('mux-'),
+      isCustomElement: (tag) => tag.startsWith('mux-'),
     },
   },
   site: {
@@ -84,7 +84,7 @@ export default defineNuxtConfig({
       crawlLinks: !isSpa,
       routes: isSpa ? [] : ['/'],
       autoSubfolderIndex: false,
-      ignore: [route => route.includes('?')],
+      ignore: [(route) => route.includes('?')],
     },
   },
   vite: {
@@ -162,11 +162,11 @@ export default defineNuxtConfig({
     quality: 85,
     screens: {
       '2xs': 375,
-      'xs': 480,
-      'sm': 600,
-      'md': 800,
-      'lg': 1200,
-      'xl': 1440,
+      xs: 480,
+      sm: 600,
+      md: 800,
+      lg: 1200,
+      xl: 1440,
       '2xl': 1800,
     },
   },
@@ -180,14 +180,10 @@ export default defineNuxtConfig({
     excludeAppSources: true,
     sitemaps: {
       posts: {
-        sources: [
-          '/api/sitemap/posts',
-        ],
+        sources: ['/api/sitemap/posts'],
       },
       pages: {
-        sources: [
-          '/api/sitemap/pages',
-        ],
+        sources: ['/api/sitemap/pages'],
       },
     },
   },

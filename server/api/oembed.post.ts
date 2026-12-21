@@ -31,10 +31,7 @@ interface OEmbedProvider {
 const PROVIDERS: OEmbedProvider[] = [
   {
     provider: 'YouTube',
-    patterns: [
-      /https?:\/\/(www\.)?youtube\.com\/watch/i,
-      /https?:\/\/youtu\.be\//i,
-    ],
+    patterns: [/https?:\/\/(www\.)?youtube\.com\/watch/i, /https?:\/\/youtu\.be\//i],
     endpoint: 'https://www.youtube.com/oembed',
   },
   {
@@ -44,18 +41,12 @@ const PROVIDERS: OEmbedProvider[] = [
   },
   {
     provider: 'Dailymotion',
-    patterns: [
-      /https?:\/\/(www\.)?dailymotion\.com\/video/i,
-      /https?:\/\/dai\.ly\//i,
-    ],
+    patterns: [/https?:\/\/(www\.)?dailymotion\.com\/video/i, /https?:\/\/dai\.ly\//i],
     endpoint: 'https://www.dailymotion.com/services/oembed',
   },
   {
     provider: 'Flickr',
-    patterns: [
-      /https?:\/\/(www\.)?flickr\.com\/photos/i,
-      /https?:\/\/flic\.kr\//i,
-    ],
+    patterns: [/https?:\/\/(www\.)?flickr\.com\/photos/i, /https?:\/\/flic\.kr\//i],
     endpoint: 'https://www.flickr.com/services/oembed/',
   },
   {
@@ -91,7 +82,7 @@ const PROVIDERS: OEmbedProvider[] = [
 ]
 
 export default defineEventHandler(async (event) => {
-  const body = await readBody(event) as Fields | undefined
+  const body = (await readBody(event)) as Fields | undefined
 
   if (!body) {
     throw createError({
@@ -113,15 +104,14 @@ export default defineEventHandler(async (event) => {
 
   try {
     parsedUrl = new URL(url)
-  }
-  catch {
+  } catch {
     throw createError({
       statusCode: 400,
       statusMessage: 'Invalid URL',
     })
   }
 
-  const provider = PROVIDERS.find(item => item.patterns.some(regex => regex.test(parsedUrl.href)))
+  const provider = PROVIDERS.find((item) => item.patterns.some((regex) => regex.test(parsedUrl.href)))
 
   if (!provider) {
     throw createError({
@@ -147,7 +137,7 @@ export default defineEventHandler(async (event) => {
     })
   }
 
-  const data = await response.json() as OEmbedResponse
+  const data = (await response.json()) as OEmbedResponse
   const parsed = parseHTML(data.html)
   const iframe = parsed?.document.querySelector('iframe')
 

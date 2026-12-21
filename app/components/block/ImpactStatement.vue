@@ -71,55 +71,63 @@ const createAnimations = () => {
     const isLast = i === items.length - 1
 
     if (title && !isFirst) {
-      tl
-        .fromTo(title, {
+      tl.fromTo(
+        title,
+        {
           opacity: 0,
           scale: 0.95,
           filter: 'blur(5px)',
-        }, {
+        },
+        {
           opacity: 1,
           scale: 1,
           filter: 'blur(0px)',
           duration: 1,
-        })
+        },
+      )
     }
 
     if (copy && !isFirst) {
-      tl
-        .fromTo(copy, {
+      tl.fromTo(
+        copy,
+        {
           opacity: 0,
           scale: 0.95,
           filter: 'blur(5px)',
-        }, {
+        },
+        {
           opacity: 1,
           y: 0,
           scale: 1,
           filter: 'blur(0px)',
           duration: 1,
-        }, '<0.5')
+        },
+        '<0.5',
+      )
     }
 
-    tl
-      .to({}, { duration: 0.5 })
+    tl.to({}, { duration: 0.5 })
 
     if (title && !isLast) {
-      tl
-        .to(title, {
-          opacity: 0,
-          scale: 0.95,
-          filter: 'blur(5px)',
-          duration: 1,
-        })
+      tl.to(title, {
+        opacity: 0,
+        scale: 0.95,
+        filter: 'blur(5px)',
+        duration: 1,
+      })
     }
 
     if (copy && !isLast) {
-      tl
-        .to(copy, {
+      tl.to(
+        copy,
+        {
           opacity: 0,
           scale: 0.95,
           filter: 'blur(5px)',
           duration: 1,
-        }, '<0.5')
+        },
+        '<0.5',
+      )
     }
   }
 }
@@ -141,7 +149,7 @@ onUnmounted(() => {
     v-editable="block"
     class="w-full"
     :style="{
-      height: block.items?.length ? `${(block.items.length * 100) * 2}vh` : '100vh',
+      height: block.items?.length ? `${block.items.length * 100 * 2}vh` : '100vh',
     }"
   >
     <div class="sticky top-0 w-full h-screen grid grid-cols-1 grid-rows-1 gap-0 place-items-center">
@@ -164,7 +172,8 @@ onUnmounted(() => {
           data-js="copy"
           class="prose-p"
           :class="{
-            'col-start-2 col-span-3 sm:col-start-5 sm:col-span-4 md:col-start-9 md:col-span-4 lg:col-start-9 lg:col-span-3': storyblokRichTextContent(item.copy),
+            'col-start-2 col-span-3 sm:col-start-5 sm:col-span-4 md:col-start-9 md:col-span-4 lg:col-start-9 lg:col-span-3':
+              storyblokRichTextContent(item.copy),
             'col-start-1 col-span-full md:col-start-4': !storyblokRichTextContent(item.copy),
           }"
         >

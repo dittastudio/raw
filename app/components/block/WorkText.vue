@@ -11,14 +11,7 @@ const { block } = defineProps<Props>()
 <template>
   <div
     v-editable="block"
-    class="
-      wrapper-max
-      grid
-      grid-cols-1
-      md:grid-cols-2
-      gap-x-(--app-inner-gutter)
-      gap-y-20
-    "
+    class="wrapper-max grid grid-cols-1 md:grid-cols-2 gap-x-(--app-inner-gutter) gap-y-20"
   >
     <h2
       v-if="block.title"

@@ -14,31 +14,7 @@ const handleAnimationEnd = () => {
 
 <template>
   <span
-    class="
-      header-switch
-      relative
-      flex
-      items-center
-      justify-center
-      text-offwhite
-      outline-1
-      outline-offset-0
-      transition-[outline-color]
-      duration-500
-      ease-inOutBack
-      rounded-full
-      before:content-['']
-      before:absolute before:w-px
-      before:h-1/2
-      before:bg-current
-      before:rounded-full
-      after:content-['']
-      after:absolute
-      after:w-1/2
-      after:h-px
-      after:bg-current
-      after:rounded-full
-    "
+    class="header-switch relative flex items-center justify-center text-offwhite outline-1 outline-offset-0 transition-[outline-color] duration-500 ease-inOutBack rounded-full before:content-[''] before:absolute before:w-px before:h-1/2 before:bg-current before:rounded-full after:content-[''] after:absolute after:w-1/2 after:h-px after:bg-current after:rounded-full"
     :class="{
       'is-open': isHeaderOpen,
       'is-animating': isAnimating,

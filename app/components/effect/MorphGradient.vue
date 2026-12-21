@@ -7,11 +7,7 @@ interface Props {
   ballCursorColour?: Themes
 }
 
-const {
-  ballColour1 = 'green',
-  ballColour2 = 'pink',
-  ballCursorColour = 'blue',
-} = defineProps<Props>()
+const { ballColour1 = 'green', ballColour2 = 'pink', ballCursorColour = 'blue' } = defineProps<Props>()
 
 const ballColour1Var = computed(() => `var(--color-${ballColour1})`)
 const ballColour2Var = computed(() => `var(--color-${ballColour2})`)
@@ -46,9 +42,7 @@ watchEffect(() => {
       :std-deviation="40"
     />
 
-    <div
-      class="morph-gradient__container transform-gpu backface-hidden pointer-events-none"
-    >
+    <div class="morph-gradient__container transform-gpu backface-hidden pointer-events-none">
       <div class="g1">
         <div class="g1-inner" />
       </div>
@@ -87,8 +81,8 @@ watchEffect(() => {
 
 .morph-gradient__svg {
   position: fixed;
-  top:0;
-  left:0;
+  top: 0;
+  left: 0;
   width: 0;
   height: 0;
 }

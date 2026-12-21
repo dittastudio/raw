@@ -7,7 +7,11 @@ interface Props {
 
 const { block } = defineProps<Props>()
 
-const projects = computed(() => Array.isArray(block.projects) ? (block.projects as Relation<'project'>[]).filter(item => typeof item !== 'string') : [])
+const projects = computed(() =>
+  Array.isArray(block.projects)
+    ? (block.projects as Relation<'project'>[]).filter((item) => typeof item !== 'string')
+    : [],
+)
 
 const setSizes = (isLarge: boolean) => {
   if (isLarge) {
@@ -69,10 +73,19 @@ const setSizes = (isLarge: boolean) => {
                   #media
                 >
                   <NuxtImg
-                    v-if="isImageComponent(project.content.preview_media[0]) && project.content.preview_media[0].image?.filename && storyblokAssetType(project.content.preview_media[0].image.filename) === 'image'"
+                    v-if="
+                      isImageComponent(project.content.preview_media[0]) &&
+                      project.content.preview_media[0].image?.filename &&
+                      storyblokAssetType(project.content.preview_media[0].image.filename) === 'image'
+                    "
                     class="block w-full object-cover aspect-video"
                     :src="project.content.preview_media[0].image.filename"
-                    :alt="project.content.preview_media[0].image.alt || project.content.preview_headline || project.name || ''"
+                    :alt="
+                      project.content.preview_media[0].image.alt ||
+                      project.content.preview_headline ||
+                      project.name ||
+                      ''
+                    "
                     :width="16"
                     :height="9"
                     :sizes="setSizes(index % 3 === 2 && projects.length % 2 === 1)"
@@ -80,15 +93,22 @@ const setSizes = (isLarge: boolean) => {
                   />
 
                   <UiMuxVideo
-                    v-else-if="isMuxVideoAutoplayComponent(project.content.preview_media[0]) && project.content.preview_media[0].video?.playbackId"
+                    v-else-if="
+                      isMuxVideoAutoplayComponent(project.content.preview_media[0]) &&
+                      project.content.preview_media[0].video?.playbackId
+                    "
                     class="block w-full object-cover aspect-video"
                     :playback-id="project.content.preview_media[0].video.playbackId"
-                    :poster="project.content.preview_media[0].poster?.filename ? storyblokImage(project.content.preview_media[0].poster.filename, {
-                      width: 1600,
-                      height: 900,
-                      format: 'webp',
-                      quality: 80,
-                    }) : null"
+                    :poster="
+                      project.content.preview_media[0].poster?.filename
+                        ? storyblokImage(project.content.preview_media[0].poster.filename, {
+                            width: 1600,
+                            height: 900,
+                            format: 'webp',
+                            quality: 80,
+                          })
+                        : null
+                    "
                     playsinline
                     autoplay
                     muted

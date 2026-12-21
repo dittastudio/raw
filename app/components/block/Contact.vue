@@ -31,17 +31,7 @@ const { block } = defineProps<Props>()
       <li
         v-for="info in block.info"
         :key="info._uid"
-        class="
-          grid
-          grid-cols-(--app-grid)
-          gap-x-(--app-inner-gutter)
-          gap-y-6
-          border-b
-          border-current
-          py-10
-          md:py-20
-          first:border-t
-        "
+        class="grid grid-cols-(--app-grid) gap-x-(--app-inner-gutter) gap-y-6 border-b border-current py-10 md:py-20 first:border-t"
       >
         <h3 class="col-span-full md:col-span-4 type-h5">
           {{ info.title }}
@@ -67,7 +57,12 @@ const { block } = defineProps<Props>()
             class="col-span-full"
           >
             <NuxtImg
-              v-if="info.media?.[0] && isImageComponent(info.media?.[0]) && info.media?.[0].image?.filename && storyblokAssetType(info.media?.[0].image.filename) === 'image'"
+              v-if="
+                info.media?.[0] &&
+                isImageComponent(info.media?.[0]) &&
+                info.media?.[0].image?.filename &&
+                storyblokAssetType(info.media?.[0].image.filename) === 'image'
+              "
               class="block size-full object-cover"
               :src="info.media?.[0].image.filename"
               :alt="info.media?.[0].image.alt || ''"
@@ -82,15 +77,21 @@ const { block } = defineProps<Props>()
             />
 
             <UiMuxVideo
-              v-else-if="info.media?.[0] && isMuxVideoAutoplayComponent(info.media?.[0]) && info.media?.[0].video?.playbackId"
+              v-else-if="
+                info.media?.[0] && isMuxVideoAutoplayComponent(info.media?.[0]) && info.media?.[0].video?.playbackId
+              "
               class="block size-full object-cover"
               :playback-id="info.media?.[0].video.playbackId"
-              :poster="info.media?.[0].poster?.filename ? storyblokImage(info.media?.[0].poster.filename, {
-                width: 1600,
-                height: 900,
-                format: 'webp',
-                quality: 80,
-              }) : null"
+              :poster="
+                info.media?.[0].poster?.filename
+                  ? storyblokImage(info.media?.[0].poster.filename, {
+                      width: 1600,
+                      height: 900,
+                      format: 'webp',
+                      quality: 80,
+                    })
+                  : null
+              "
               playsinline
               autoplay
               muted
@@ -98,17 +99,23 @@ const { block } = defineProps<Props>()
             />
 
             <UiMuxVideo
-              v-else-if="info.media?.[0] && isMuxVideoPlayerComponent(info.media?.[0]) && info.media?.[0].video?.playbackId"
+              v-else-if="
+                info.media?.[0] && isMuxVideoPlayerComponent(info.media?.[0]) && info.media?.[0].video?.playbackId
+              "
               class="block size-full object-cover"
               :name="info.media?.[0]?.name"
               :data-capture="info.media?.[0].data_capture"
               :playback-id="info.media?.[0].video.playbackId"
-              :poster="info.media?.[0].poster?.filename ? storyblokImage(info.media?.[0].poster.filename, {
-                width: 1600,
-                height: 900,
-                format: 'webp',
-                quality: 80,
-              }) : null"
+              :poster="
+                info.media?.[0].poster?.filename
+                  ? storyblokImage(info.media?.[0].poster.filename, {
+                      width: 1600,
+                      height: 900,
+                      format: 'webp',
+                      quality: 80,
+                    })
+                  : null
+              "
               playsinline
               controls
             />

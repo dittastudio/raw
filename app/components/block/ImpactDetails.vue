@@ -25,7 +25,8 @@ const media = computed(() => block.media?.[0])
     <div
       class="wrapper-max grid grid-cols-(--app-grid) gap-x-(--app-inner-gutter) gap-y-10 md:gap-y-20"
       :class="{
-        'grid-rows-[auto_auto] md:grid-rows-1': media && (storyblokRichTextContent(block.copy) || block.cta?.cached_url),
+        'grid-rows-[auto_auto] md:grid-rows-1':
+          media && (storyblokRichTextContent(block.copy) || block.cta?.cached_url),
       }"
     >
       <div
@@ -36,7 +37,9 @@ const media = computed(() => block.media?.[0])
         }"
       >
         <NuxtImg
-          v-if="isImageComponent(media) && media.image?.filename && storyblokAssetType(media.image.filename) === 'image'"
+          v-if="
+            isImageComponent(media) && media.image?.filename && storyblokAssetType(media.image.filename) === 'image'
+          "
           class="block w-full h-auto"
           :src="media.image.filename"
           :alt="media.image.alt || block.title || ''"

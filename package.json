@@ -1,8 +1,8 @@
 {
   "name": "raw",
-  "type": "module",
   "private": true,
   "author": "ditta",
+  "type": "module",
   "scripts": {
     "sb:schema-init": "storyblok schema init --space 289672313529140",
     "sb:schema-validate": "storyblok schema validate .storyblok/schema/schema.ts",

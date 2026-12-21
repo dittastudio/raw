@@ -29,11 +29,13 @@ const theme = computed(() => (block.theme as Themes) ?? 'light')
 
     <div class="wrapper-max">
       <UiTruths
-        :item="({
-          headline: block.bottom_headline,
-          copy: block.bottom_copy,
-          items: block.items,
-        } as TTruthsItem)"
+        :item="
+          {
+            headline: block.bottom_headline,
+            copy: block.bottom_copy,
+            items: block.items,
+          } as TTruthsItem
+        "
         :theme="theme"
       />
     </div>

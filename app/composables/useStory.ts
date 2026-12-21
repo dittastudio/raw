@@ -19,10 +19,7 @@ export async function useStory<T extends Story = Story>(
     api: {
       version: isDraft ? 'draft' : 'published',
       // cv: isDraft ? cv.value : undefined,
-      from_release:
-        typeof route.query?._storyblok_release === 'string'
-          ? route.query?._storyblok_release
-          : undefined,
+      from_release: typeof route.query?._storyblok_release === 'string' ? route.query?._storyblok_release : undefined,
       ...api,
     },
     bridge: {

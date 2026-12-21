@@ -61,7 +61,7 @@
     counter-increment: list-counter;
 
     &::before {
-      content: counter(list-counter) ".";
+      content: counter(list-counter) '.';
     }
   }
 
@@ -190,7 +190,8 @@
     @apply type-h4;
   }
 
-  & h5, h6 {
+  & h5,
+  h6 {
     @apply type-h5;
   }
 

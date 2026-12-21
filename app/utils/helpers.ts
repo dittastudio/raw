@@ -8,10 +8,14 @@ const formatDateEditorial = (dateString: string): string => {
     }
 
     switch (day % 10) {
-      case 1: return 'st'
-      case 2: return 'nd'
-      case 3: return 'rd'
-      default: return 'th'
+      case 1:
+        return 'st'
+      case 2:
+        return 'nd'
+      case 3:
+        return 'rd'
+      default:
+        return 'th'
     }
   }
 
@@ -35,14 +39,14 @@ const formatDateDMY = (dateString: string): string => {
 
   const parts = formatter.formatToParts(date)
 
-  const day = parts.find(p => p.type === 'day')?.value
-  const month = parts.find(p => p.type === 'month')?.value
-  const year = parts.find(p => p.type === 'year')?.value
+  const day = parts.find((p) => p.type === 'day')?.value
+  const month = parts.find((p) => p.type === 'month')?.value
+  const year = parts.find((p) => p.type === 'year')?.value
 
   return `${day}.${month}.${year}`
 }
 
-const wait = (ms: number = 0) => new Promise(resolve => setTimeout(resolve, ms))
+const wait = (ms: number = 0) => new Promise((resolve) => setTimeout(resolve, ms))
 
 const fileExtension = (filename: string | undefined | null): string => {
   if (!filename) {
@@ -53,9 +57,4 @@ const fileExtension = (filename: string | undefined | null): string => {
   return parts.length > 1 ? parts.pop()!.toLowerCase() : ''
 }
 
-export {
-  fileExtension,
-  formatDateDMY,
-  formatDateEditorial,
-  wait,
-}
+export { fileExtension, formatDateDMY, formatDateEditorial, wait }

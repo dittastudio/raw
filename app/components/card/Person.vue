@@ -24,7 +24,11 @@ const { image, imageSelected, name, position, linkedIn, accent } = defineProps<P
         :src="image.filename"
         :alt="image.alt || name || 'Team Member'"
         :width="350"
-        :height="Math.round(storyblokImageDimensions(image.filename).height / storyblokImageDimensions(image.filename).width * 350)"
+        :height="
+          Math.round(
+            (storyblokImageDimensions(image.filename).height / storyblokImageDimensions(image.filename).width) * 350,
+          )
+        "
         loading="lazy"
       />
 
@@ -34,45 +38,23 @@ const { image, imageSelected, name, position, linkedIn, accent } = defineProps<P
         :src="imageSelected.filename"
         :alt="imageSelected.alt || name || 'Team Member'"
         :width="350"
-        :height="Math.round(storyblokImageDimensions(imageSelected.filename).height / storyblokImageDimensions(imageSelected.filename).width * 350)"
+        :height="
+          Math.round(
+            (storyblokImageDimensions(imageSelected.filename).height /
+              storyblokImageDimensions(imageSelected.filename).width) *
+              350,
+          )
+        "
         loading="lazy"
       />
     </div>
 
     <div
-      class="
-        only-hover:absolute
-        only-hover:bottom-0
-        only-hover:left-0
-        only-hover:right-0
-        only-hover:z-20
-        only-hover:transition-transform
-        only-hover:duration-300
-        only-hover:ease-out
-        only-hover:translate-y-[101%]
-        only-touch:h-full
-        group-hover:translate-y-0
-        transform-gpu
-        w-full
-        p-4
-      "
+      class="only-hover:absolute only-hover:bottom-0 only-hover:left-0 only-hover:right-0 only-hover:z-20 only-hover:transition-transform only-hover:duration-300 only-hover:ease-out only-hover:translate-y-[101%] only-touch:h-full group-hover:translate-y-0 transform-gpu w-full p-4"
       :class="getThemeClasses[accent]"
     >
-      <div
-        class="
-          flex
-          flex-col
-          gap-1
-        "
-      >
-        <div
-          class="
-            flex
-            items-start
-            justify-between
-            gap-1
-          "
-        >
+      <div class="flex flex-col gap-1">
+        <div class="flex items-start justify-between gap-1">
           <h5
             v-if="name"
             class="type-p type-mono-14 font-bold"

@@ -8,31 +8,34 @@ interface Props {
 
 const { legend } = defineProps<Props>()
 
-const { r$ } = useRegle({
-  name: '',
-  email: '',
-  role: '',
-  company: '',
-  sector: '',
-}, {
-  name: {
-    ruleRequired,
-    $autoDirty: true,
+const { r$ } = useRegle(
+  {
+    name: '',
+    email: '',
+    role: '',
+    company: '',
+    sector: '',
   },
-  email: {
-    ruleRequired,
-    ruleEmail,
+  {
+    name: {
+      ruleRequired,
+      $autoDirty: true,
+    },
+    email: {
+      ruleRequired,
+      ruleEmail,
+    },
+    role: {
+      ruleRequired,
+    },
+    company: {
+      ruleRequired,
+    },
+    sector: {
+      ruleRequired,
+    },
   },
-  role: {
-    ruleRequired,
-  },
-  company: {
-    ruleRequired,
-  },
-  sector: {
-    ruleRequired,
-  },
-})
+)
 
 const loading = ref(false)
 const success = ref(false)
@@ -73,12 +76,10 @@ const onSubmit = async () => {
     })
 
     success.value = true
-  }
-  catch (error: any) {
+  } catch (error: any) {
     console.error(error)
     success.value = false
-  }
-  finally {
+  } finally {
     loading.value = false
   }
 }

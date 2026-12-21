@@ -21,13 +21,17 @@ const form = useTemplateRef('form')
 
 <template>
   <footer class="wrapper bg-offblack text-offwhite">
-    <div class="w-full grid gap-x-(--app-inner-gutter) grid-cols-4 sm:grid-cols-8 md:grid-cols-12 border-b border-offwhite py-(--app-outer-gutter) sm:pb-[clamp(20px,10vw,130px)]">
+    <div
+      class="w-full grid gap-x-(--app-inner-gutter) grid-cols-4 sm:grid-cols-8 md:grid-cols-12 border-b border-offwhite py-(--app-outer-gutter) sm:pb-[clamp(20px,10vw,130px)]"
+    >
       <div class="col-span-full sm:col-span-5 md:col-span-7">
         <IconLogo class="w-full h-auto block" />
       </div>
     </div>
 
-    <div class="w-full grid grid-footer gap-(--app-outer-gutter) py-(--app-outer-gutter) sm:pb-[clamp(20px,10vw,130px)]">
+    <div
+      class="w-full grid grid-footer gap-(--app-outer-gutter) py-(--app-outer-gutter) sm:pb-[clamp(20px,10vw,130px)]"
+    >
       <div class="grid-area-newsletter">
         <div class="w-full flex flex-col items-start gap-(--app-outer-gutter) pb-(--app-outer-gutter)">
           <h6
@@ -39,9 +43,7 @@ const form = useTemplateRef('form')
 
           <UiModal>
             <template #trigger>
-              <UiButton theme="dark">
-                Sign up
-              </UiButton>
+              <UiButton theme="dark"> Sign up </UiButton>
             </template>
 
             <NewsletterSignup
@@ -58,9 +60,7 @@ const form = useTemplateRef('form')
               </template>
 
               <template #post>
-                <h6 class="type-h4 text-pretty pr-6">
-                  Thanks for signing up to our newsletter
-                </h6>
+                <h6 class="type-h4 text-pretty pr-6">Thanks for signing up to our newsletter</h6>
 
                 <button
                   v-if="form"
@@ -184,25 +184,25 @@ const form = useTemplateRef('form')
 .grid-footer {
   grid-template-columns: repeat(2, 1fr);
   grid-template-areas:
-    "newsletter newsletter"
-    "contact location"
-    "links logos";
+    'newsletter newsletter'
+    'contact location'
+    'links logos';
 
   @variant md {
     grid-template-columns: 7fr 5fr;
     grid-template-areas:
-      "newsletter combined"
-      "newsletter combined"
-      "logos combined";
+      'newsletter combined'
+      'newsletter combined'
+      'logos combined';
   }
 
   @variant xl {
     /* Disgusting hack. Columns need to match areas available. */
     grid-template-columns: repeat(6, 1fr);
     grid-template-areas:
-      "newsletter newsletter newsletter links contact contact"
-      "newsletter newsletter newsletter links location location"
-      "newsletter newsletter newsletter links logos logos";
+      'newsletter newsletter newsletter links contact contact'
+      'newsletter newsletter newsletter links location location'
+      'newsletter newsletter newsletter links logos logos';
   }
 }
 

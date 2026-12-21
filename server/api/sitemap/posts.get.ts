@@ -30,8 +30,7 @@ export default defineSitemapEventHandler(async () => {
     }
 
     return posts
-  }
-  catch (error: any) {
+  } catch (error: any) {
     throw createError({
       statusCode: 500,
       statusMessage: `Failed to fetch sitemap data: ${error.message}`,

@@ -10,13 +10,14 @@ const { block, name } = defineProps<Props>()
 
 const { data: oembed, error } = await useAsyncData(
   () => `oembed-${block.url}`,
-  async () => await $fetch('/api/oembed', {
-    method: 'post',
-    body: {
-      url: block.url,
-      name,
-    },
-  }),
+  async () =>
+    await $fetch('/api/oembed', {
+      method: 'post',
+      body: {
+        url: block.url,
+        name,
+      },
+    }),
 )
 </script>
 

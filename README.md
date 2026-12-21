@@ -8,19 +8,19 @@ It is a [Nuxt 4](https://nuxt.com) app that gets all of its content from [Storyb
 
 ## Tech stack
 
-| Area | Tools |
-|------|-------|
-| Framework | Nuxt 4, Vue 3, TypeScript |
-| CMS | Storyblok (`@storyblok/nuxt`), with the schema defined in code (`@storyblok/schema`) |
-| Styling | Tailwind CSS v4, plus `postcss-nested` |
-| Animation and scroll | GSAP (ScrollTrigger, SplitText, DrawSVG), Lenis smooth scroll, Keen Slider |
-| Video | Mux (`@mux/mux-player` and `@mux/mux-node`) |
-| Images | `@nuxt/image`, using the Storyblok image service |
-| State | Pinia, with `pinia-plugin-persistedstate` |
-| Forms and validation | Regle on the client, Zod on the server |
-| CRM | GoHighLevel (newsletter sign-up and video data capture) |
-| SEO | `@nuxtjs/seo` (sitemaps, robots, meta, link checker) and `nuxt-gtag` (Google Analytics, loaded only after cookie consent) |
-| Tooling | Vite+ (`vp`: Oxlint, Oxfmt and git hooks), Commitlint |
+| Area                 | Tools                                                                                                                     |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Framework            | Nuxt 4, Vue 3, TypeScript                                                                                                 |
+| CMS                  | Storyblok (`@storyblok/nuxt`), with the schema defined in code (`@storyblok/schema`)                                      |
+| Styling              | Tailwind CSS v4, plus `postcss-nested`                                                                                    |
+| Animation and scroll | GSAP (ScrollTrigger, SplitText, DrawSVG), Lenis smooth scroll, Keen Slider                                                |
+| Video                | Mux (`@mux/mux-player` and `@mux/mux-node`)                                                                               |
+| Images               | `@nuxt/image`, using the Storyblok image service                                                                          |
+| State                | Pinia, with `pinia-plugin-persistedstate`                                                                                 |
+| Forms and validation | Regle on the client, Zod on the server                                                                                    |
+| CRM                  | GoHighLevel (newsletter sign-up and video data capture)                                                                   |
+| SEO                  | `@nuxtjs/seo` (sitemaps, robots, meta, link checker) and `nuxt-gtag` (Google Analytics, loaded only after cookie consent) |
+| Tooling              | Vite+ (`vp`: Oxlint, Oxfmt and git hooks), Commitlint                                                                     |
 
 ## Getting started
 
@@ -46,17 +46,17 @@ Copy the example file and fill it in:
 cp .env.example .env
 ```
 
-| Variable | Purpose |
-|----------|---------|
-| `NUXT_STORYBLOK_TOKEN` | Storyblok Content Delivery API token. Use a preview token locally so you can see draft content. |
-| `NUXT_STORYBLOK_VERSION` | `draft` or `published`. Any value other than `published` fetches draft content. |
-| `NUXT_STORYBLOK_SPACE_ID` | Storyblok space ID |
-| `NUXT_STORYBLOK_MANAGEMENT_TOKEN` | Storyblok Management API token, used for schema and CLI work |
-| `NUXT_MUX_ACCESS_TOKEN` / `NUXT_MUX_SECRET_KEY` | Mux API credentials for `/api/mux-assets` |
-| `NUXT_GHL_TOKEN` / `NUXT_GHL_LOCATION_ID` | GoHighLevel private integration token and location, used by the form endpoints |
-| `NUXT_CORS_ORIGINS` | Comma-separated list of allowed origins for server routes. `*` allows all origins, and an empty value turns CORS handling off. |
-| `NUXT_OG_IMAGE_SECRET` | Secret for OG image generation |
-| `IS_SPA` | `true` turns off SSR and prerendering, which makes the app a client-only SPA. Leave it as `false` for normal development and production builds. |
+| Variable                                        | Purpose                                                                                                                                         |
+| ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NUXT_STORYBLOK_TOKEN`                          | Storyblok Content Delivery API token. Use a preview token locally so you can see draft content.                                                 |
+| `NUXT_STORYBLOK_VERSION`                        | `draft` or `published`. Any value other than `published` fetches draft content.                                                                 |
+| `NUXT_STORYBLOK_SPACE_ID`                       | Storyblok space ID                                                                                                                              |
+| `NUXT_STORYBLOK_MANAGEMENT_TOKEN`               | Storyblok Management API token, used for schema and CLI work                                                                                    |
+| `NUXT_MUX_ACCESS_TOKEN` / `NUXT_MUX_SECRET_KEY` | Mux API credentials for `/api/mux-assets`                                                                                                       |
+| `NUXT_GHL_TOKEN` / `NUXT_GHL_LOCATION_ID`       | GoHighLevel private integration token and location, used by the form endpoints                                                                  |
+| `NUXT_CORS_ORIGINS`                             | Comma-separated list of allowed origins for server routes. `*` allows all origins, and an empty value turns CORS handling off.                  |
+| `NUXT_OG_IMAGE_SECRET`                          | Secret for OG image generation                                                                                                                  |
+| `IS_SPA`                                        | `true` turns off SSR and prerendering, which makes the app a client-only SPA. Leave it as `false` for normal development and production builds. |
 
 ### Run it
 
@@ -167,8 +167,8 @@ Import the types through the `#storyblok-schema` alias:
 ```ts
 import type { Block, StoryOf } from '#storyblok-schema'
 
-defineProps<{ block: Block<'block_hero'> }>()  // a block's content
-const story = await useStory<StoryOf<'page'>>(route.path)  // a story of a given type
+defineProps<{ block: Block<'block_hero'> }>() // a block's content
+const story = await useStory<StoryOf<'page'>>(route.path) // a story of a given type
 ```
 
 Because the types are inferred from the schema files, there is no separate type-generation step. A change to the schema shows up in the types straight away.
@@ -222,18 +222,18 @@ Netlify deploys the site. The build settings are managed in the Netlify UI. `net
 
 ## Scripts reference
 
-| Script | What it does |
-|--------|--------------|
-| `dev` | Start the Nuxt dev server on `0.0.0.0:3000` |
-| `dev:ssl` | HTTPS proxy from `:3010` to `:3000` (for the Storyblok Visual Editor) |
-| `build` / `generate` / `preview` | Production build, static generation and local preview |
-| `lint` / `lint:fix` | Check linting, formatting and types with Vite+, or check and auto-fix |
-| `sb:login` / `sb:logout` / `sb:help` | Storyblok CLI authentication and help |
-| `sb:schema-*` | Schema init, validate, diff, push and rollback (see above) |
-| `sb:migrations-*` | Generate, dry-run, run and roll back content migrations |
-| `create:icons` | Generate the favicon set from `favicon.svg` |
-| `agent:readability` / `agent:isAgentic` | Audit how readable raw.london is for AI agents |
-| `nuke` | Delete `.output`, `dist`, `.nuxt`, `node_modules` and `package-lock.json`. Run `npm install` afterwards. |
+| Script                                  | What it does                                                                                             |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `dev`                                   | Start the Nuxt dev server on `0.0.0.0:3000`                                                              |
+| `dev:ssl`                               | HTTPS proxy from `:3010` to `:3000` (for the Storyblok Visual Editor)                                    |
+| `build` / `generate` / `preview`        | Production build, static generation and local preview                                                    |
+| `lint` / `lint:fix`                     | Check linting, formatting and types with Vite+, or check and auto-fix                                    |
+| `sb:login` / `sb:logout` / `sb:help`    | Storyblok CLI authentication and help                                                                    |
+| `sb:schema-*`                           | Schema init, validate, diff, push and rollback (see above)                                               |
+| `sb:migrations-*`                       | Generate, dry-run, run and roll back content migrations                                                  |
+| `create:icons`                          | Generate the favicon set from `favicon.svg`                                                              |
+| `agent:readability` / `agent:isAgentic` | Audit how readable raw.london is for AI agents                                                           |
+| `nuke`                                  | Delete `.output`, `dist`, `.nuxt`, `node_modules` and `package-lock.json`. Run `npm install` afterwards. |
 
 ## Code style
 
@@ -261,18 +261,18 @@ git config --unset core.hooksPath && npx vp config
 
 ### Types
 
-| Type | Description |
-|------|-------------|
-| `feat` | New feature |
-| `fix` | Bug fix |
-| `docs` | Documentation changes |
-| `style` | Code style (formatting, semicolons, etc.) |
-| `refactor` | Code refactoring (no feature/fix) |
-| `perf` | Performance improvement |
-| `test` | Adding/updating tests |
-| `build` | Build system or dependencies |
-| `ci` | CI/CD configuration |
-| `chore` | Maintenance tasks |
+| Type       | Description                               |
+| ---------- | ----------------------------------------- |
+| `feat`     | New feature                               |
+| `fix`      | Bug fix                                   |
+| `docs`     | Documentation changes                     |
+| `style`    | Code style (formatting, semicolons, etc.) |
+| `refactor` | Code refactoring (no feature/fix)         |
+| `perf`     | Performance improvement                   |
+| `test`     | Adding/updating tests                     |
+| `build`    | Build system or dependencies              |
+| `ci`       | CI/CD configuration                       |
+| `chore`    | Maintenance tasks                         |
 
 ### Examples
 

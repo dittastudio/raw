@@ -25,7 +25,12 @@ const media = computed(() => block.media?.[0])
       class="absolute inset-0 -z-1"
     >
       <NuxtImg
-        v-if="media && isImageComponent(media) && media.image?.filename && storyblokAssetType(media.image.filename) === 'image'"
+        v-if="
+          media &&
+          isImageComponent(media) &&
+          media.image?.filename &&
+          storyblokAssetType(media.image.filename) === 'image'
+        "
         class="block size-full object-cover"
         :src="media.image.filename"
         :alt="media.image.alt || ''"
