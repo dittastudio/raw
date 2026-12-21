@@ -15,7 +15,7 @@ export default defineNuxtConfig({
     '@pinia/nuxt',
     'pinia-plugin-persistedstate/nuxt',
     'lenis/nuxt',
-    ['@storyblok/nuxt', { accessToken: process.env.NUXT_STORYBLOK_TOKEN }],
+    ['@storyblok/nuxt', { accessToken: process.env.NUXT_STORYBLOK_TOKEN, componentsDir: '' }],
     ['nuxt-gtag', { id: 'G-P5WQCFSK22', initMode: 'manual' }],
   ],
   ssr: !isSpa,

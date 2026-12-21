@@ -1,2 +1,6 @@
 [build.processing.html]
   pretty_urls = false
+
+# Deploy previews use a public Storyblok token, which gets a 401 for draft content.
+[context.deploy-preview.environment]
+  NUXT_STORYBLOK_VERSION = "published"
