@@ -23,7 +23,7 @@ export default defineEventHandler(async (event) => {
   }
 
   const data = parsed.data
-  const videoUrl = `https://raw.london${data.videoPath}`
+  const videoUrl = data.videoPath ? `https://raw.london${data.videoPath}` : undefined
   const config = useRuntimeConfig()
 
   const ghl = new HighLevel({
