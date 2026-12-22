@@ -18,7 +18,9 @@ defineOptions({
   inheritAttrs: false,
 })
 
-const mergedAttrs = useMergedAttrs('appearance-none w-full border-b border-current ring-0 outline-0 transition-colors duration-200 ease-in-out px-0 py-3')
+const mergedAttrs = useMergedAttrs(
+  'appearance-none w-full border-b border-current ring-0 outline-0 transition-colors duration-200 ease-in-out px-0 py-3',
+)
 </script>
 
 <template>

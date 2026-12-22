@@ -9,12 +9,7 @@ interface Props {
   title?: string | null
 }
 
-const {
-  asset,
-  cropHeight = '100',
-  strength = 65,
-  baseHeight = 3.5,
-} = defineProps<Props>()
+const { asset, cropHeight = '100', strength = 65, baseHeight = 3.5 } = defineProps<Props>()
 </script>
 
 <template>
@@ -37,14 +32,19 @@ const {
         :width="storyblokImageDimensions(asset.filename).width"
         :height="storyblokImageDimensions(asset.filename).height"
         loading="lazy"
-      >
+      />
 
       <NuxtImg
         v-else
         class="block size-[inherit] object-contain"
         :src="asset.filename"
         :alt="title || asset.alt || asset.title || 'Logo'"
-        :width="Math.round(storyblokImageDimensions(asset.filename).width / storyblokImageDimensions(asset.filename).height * Number(cropHeight))"
+        :width="
+          Math.round(
+            (storyblokImageDimensions(asset.filename).width / storyblokImageDimensions(asset.filename).height) *
+              Number(cropHeight),
+          )
+        "
         :height="cropHeight"
         densities="x1 x2"
         :modifiers="{
@@ -61,7 +61,7 @@ const {
 
 /* Reference: https://9elements.com/blog/building-the-perfect-logo-strip/ */
 @property --captured-length {
-  syntax: "<length>";
+  syntax: '<length>';
   initial-value: 0px;
   inherits: false;
 }
@@ -79,15 +79,8 @@ const {
 
 .logo-resizer__inner {
   --captured-length: var(--base-height);
-  --area: pow(
-    tan(atan2(var(--captured-length), 1px)),
-    2
-  );
-  --diff: sqrt(
-    var(--area)
-    /
-    (var(--width) * var(--height))
-  );
+  --area: pow(tan(atan2(var(--captured-length), 1px)), 2);
+  --diff: sqrt(var(--area) / (var(--width) * var(--height)));
 
   --scaled-height: calc(1px * var(--height) * var(--diff));
 

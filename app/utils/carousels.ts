@@ -30,7 +30,11 @@ export function getCarouselSwipeControlsPlugin() {
       e.preventDefault()
       e.stopPropagation()
 
-      e.deltaX > 0 ? slider.prev() : slider.next()
+      if (e.deltaX > 0) {
+        slider.prev()
+      } else {
+        slider.next()
+      }
 
       clearTimeout(vTimeout)
       clearTimeout(hTimeout)

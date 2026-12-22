@@ -7,9 +7,12 @@ const { isOpen } = defineProps<Props>()
 
 const isAnimating = ref(false)
 
-watch(() => isOpen, () => {
-  isAnimating.value = true
-})
+watch(
+  () => isOpen,
+  () => {
+    isAnimating.value = true
+  },
+)
 
 const handleAnimationEnd = () => {
   isAnimating.value = false
@@ -18,27 +21,7 @@ const handleAnimationEnd = () => {
 
 <template>
   <span
-    class="
-      ui-plus-minus
-      relative
-      size-3
-      flex
-      items-center
-      justify-center
-      text-current
-      rounded-full
-      before:content-['']
-      before:absolute before:w-px
-      before:h-full
-      before:bg-current
-      before:rounded-full
-      after:content-['']
-      after:absolute
-      after:w-full
-      after:h-px
-      after:bg-current
-      after:rounded-full
-    "
+    class="ui-plus-minus relative size-3 flex items-center justify-center text-current rounded-full before:content-[''] before:absolute before:w-px before:h-full before:bg-current before:rounded-full after:content-[''] after:absolute after:w-full after:h-px after:bg-current after:rounded-full"
     :class="{
       'is-open': isOpen,
       'is-animating': isAnimating,

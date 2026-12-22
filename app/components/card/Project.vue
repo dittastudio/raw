@@ -49,7 +49,7 @@ const { slug, tagline, headline, logo, maxWidth } = defineProps<Props>()
             :src="logo.filename"
             :alt="logo.alt || headline || tagline || ''"
             loading="lazy"
-          >
+          />
 
           <NuxtImg
             v-else

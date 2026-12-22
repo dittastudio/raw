@@ -45,25 +45,34 @@ onMounted(async () => {
       if (wrappers.value) {
         wrappers.value.forEach((wrapper) => {
           wrapper.style.animationPlayState = isScrollingUp
-            ? (direction === 'left' ? 'running' : 'paused')
-            : (direction === 'left' ? 'paused' : 'running')
+            ? direction === 'left'
+              ? 'running'
+              : 'paused'
+            : direction === 'left'
+              ? 'paused'
+              : 'running'
         })
       }
 
       if (lists.value) {
         lists.value.forEach((list) => {
           list.style.animationPlayState = isScrollingUp
-            ? (direction === 'left' ? 'paused' : 'running')
-            : (direction === 'left' ? 'running' : 'paused')
+            ? direction === 'left'
+              ? 'paused'
+              : 'running'
+            : direction === 'left'
+              ? 'running'
+              : 'paused'
         })
       }
 
       lastProgress = progress
 
       gsap.to(container.value, {
-        x: direction === 'left'
-          ? -container.value.clientWidth * (progress / 3) + 1
-          : container.value.clientWidth * (progress / 3) - 1,
+        x:
+          direction === 'left'
+            ? -container.value.clientWidth * (progress / 3) + 1
+            : container.value.clientWidth * (progress / 3) - 1,
       })
     },
   })

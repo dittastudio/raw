@@ -14,23 +14,22 @@ const isJunkPath = (pathname: string) => {
   let path: string
   try {
     path = decodeURIComponent(pathname).toLowerCase()
-  }
-  catch {
+  } catch {
     return true
   }
 
-  if (passthroughPrefixes.some(prefix => path.startsWith(prefix))) {
+  if (passthroughPrefixes.some((prefix) => path.startsWith(prefix))) {
     return false
   }
 
-  if (junkPrefixes.some(prefix => path.startsWith(prefix))) {
+  if (junkPrefixes.some((prefix) => path.startsWith(prefix))) {
     return true
   }
 
   const segments = path.split('/').filter(Boolean)
 
   // Dotfiles and dot-directories, e.g. /.env, /.git/config.
-  if (segments.some(segment => segment.startsWith('.'))) {
+  if (segments.some((segment) => segment.startsWith('.'))) {
     return true
   }
 

@@ -14,26 +14,7 @@ const isLgScreen = useAtMedia(getMediaQuery('lg'))
 <template>
   <nav class="w-full">
     <ul
-      class="
-        navigation__list
-        pointer-events-none
-        flex
-        flex-col
-        items-center
-        justify-center
-        max-lg:w-full
-        lg:flex-row
-        font-display
-        leading-none
-        font-bold
-        lg:font-normal
-        lg:font-mono
-        text-32
-        lg:text-20
-        tracking-[-0.03em]
-        lg:tracking-[0.04em]
-        uppercase
-      "
+      class="navigation__list pointer-events-none flex flex-col items-center justify-center max-lg:w-full lg:flex-row font-display leading-none font-bold lg:font-normal lg:font-mono text-32 lg:text-20 tracking-[-0.03em] lg:tracking-[0.04em] uppercase"
     >
       <li
         v-if="!isLgScreen"

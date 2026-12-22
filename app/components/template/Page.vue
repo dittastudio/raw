@@ -8,11 +8,7 @@ interface Props {
 
 const { story } = defineProps<Props>()
 
-const {
-  checkBackgroundMatchesPrevBackground,
-  checkBlockHasFullWidthBgMedia,
-  checkMediaIsFull,
-} = blockHelpers(story)
+const { checkBackgroundMatchesPrevBackground, checkBlockHasFullWidthBgMedia, checkMediaIsFull } = blockHelpers(story)
 </script>
 
 <template>
@@ -159,12 +155,18 @@ const {
 <style scoped>
 @reference "@/assets/css/app.css";
 
-.section:not(.section--block_hero,.section--block_hero_brand,.section--media-full,.section--block_divider,.section--block_impact_statement) {
+.section:not(
+  .section--block_hero,
+  .section--block_hero_brand,
+  .section--media-full,
+  .section--block_divider,
+  .section--block_impact_statement
+) {
   padding-block: var(--app-vertical-spacing);
 }
 
 .section {
-  &:not(.section--media-full,.section--block_hero,.section--block_hero_brand) + &.section--same-background {
+  &:not(.section--media-full, .section--block_hero, .section--block_hero_brand) + &.section--same-background {
     padding-block-start: 0;
   }
 }

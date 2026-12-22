@@ -121,16 +121,7 @@ const accentMaskClasses = computed(() => {
       <li
         v-for="(item, index) in items"
         :key="item._uid"
-        class="
-          ui-list__item
-          wrapper-max
-          relative
-          select-none
-          cursor-default
-          transition-[color,background-color]
-          duration-200
-          ease-out
-        "
+        class="ui-list__item wrapper-max relative select-none cursor-default transition-[color,background-color] duration-200 ease-out"
         @click="item.copy && !isScreenMd && toggleItem(index)"
         @mouseenter="setMaskClip"
       >
@@ -145,17 +136,7 @@ const accentMaskClasses = computed(() => {
 
     <ClientOnly>
       <ul
-        class="
-          ui-list__list
-          ui-list__list--mask
-          flex
-          flex-col
-          gap-px
-          absolute
-          inset-0
-          z-1
-          pointer-events-none
-        "
+        class="ui-list__list ui-list__list--mask flex flex-col gap-px absolute inset-0 z-1 pointer-events-none"
         :class="[accentMaskClasses, { 'is-transitioning': maskTransitionEnabled }]"
         :style="maskStyle"
         aria-hidden="true"
@@ -164,16 +145,7 @@ const accentMaskClasses = computed(() => {
         <li
           v-for="(item, index) in items"
           :key="item._uid"
-          class="
-            ui-list__item
-            wrapper-max
-            relative
-            select-none
-            cursor-default
-            transition-[color,background-color]
-            duration-200
-            ease-out
-          "
+          class="ui-list__item wrapper-max relative select-none cursor-default transition-[color,background-color] duration-200 ease-out"
           :class="openIndex === index ? accentIsOpenClasses : ''"
           @click="!isScreenMd && toggleItem(index)"
         >

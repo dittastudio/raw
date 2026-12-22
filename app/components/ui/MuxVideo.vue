@@ -131,7 +131,7 @@ const tryPlayVideo = async () => {
   if (dataCapture && !appStore.videoDataCapture.captured) {
     showVideoDataCapture.value = true
     return
-  } else if (dataCapture && appStore.videoDataCapture.captured) {  
+  } else if (dataCapture && appStore.videoDataCapture.captured) {
     try {
       await uiDataCapture.value?.postToGhl({
         name: appStore.videoDataCapture.name,
@@ -183,9 +183,7 @@ const tryPlayVideo = async () => {
       class="mux-video__button absolute inset-0 z-1 flex items-center justify-center type-h4 text-offwhite bg-transparent"
       @click="tryPlayVideo()"
     >
-      <div class="mux-video__button-inner">
-        Play
-      </div>
+      <div class="mux-video__button-inner">Play</div>
     </button>
 
     <mux-player
@@ -234,7 +232,11 @@ const tryPlayVideo = async () => {
     position: absolute;
     inset: 0;
     z-index: -1;
-    background-image: radial-gradient(ellipse at 50% 50%, --alpha(var(--tint) / 33%) 0%, --alpha(var(--tint) / 0%) 100%);
+    background-image: radial-gradient(
+      ellipse at 50% 50%,
+      --alpha(var(--tint) / 33%) 0%,
+      --alpha(var(--tint) / 0%) 100%
+    );
   }
 
   &:hover {

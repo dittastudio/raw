@@ -34,9 +34,7 @@ const contentClasses = computed(() => {
     return `${base} only-touch:!opacity-100 opacity-0 duration-200 group-hover/expandable:opacity-100 group-hover/expandable:duration-300 group-hover/expandable:delay-250`
   }
 
-  return isOpen
-    ? `${base} opacity-100 duration-300 delay-250`
-    : `${base} opacity-0 duration-200`
+  return isOpen ? `${base} opacity-100 duration-300 delay-250` : `${base} opacity-0 duration-200`
 })
 </script>
 

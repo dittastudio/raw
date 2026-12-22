@@ -93,37 +93,12 @@ defineOptions({
         class="relative w-full max-w-110 mt-auto ml-auto"
         :class="{
           'opacity-0 scale-95 transition-[opacity,scale] duration-500 ease-out delay-0 pointer-events-none': !modalOpen,
-          'opacity-100 scale-100 transition-[opacity,scale] duration-500 ease-outQuart delay-500 pointer-events-auto': modalOpen,
+          'opacity-100 scale-100 transition-[opacity,scale] duration-500 ease-outQuart delay-500 pointer-events-auto':
+            modalOpen,
         }"
       >
         <button
-          class="
-            absolute
-            top-5
-            right-5
-            z-50
-            flex
-            flex-col
-            items-center
-            justify-center
-            bg-white
-            text-offblack
-            outline-0
-            size-10
-            rounded-full
-            rotate-45
-            before:content-['']
-            before:absolute before:w-px
-            before:h-1/2
-            before:bg-current
-            before:rounded-full
-            after:content-['']
-            after:absolute
-            after:w-1/2
-            after:h-px
-            after:bg-current
-            after:rounded-full
-          "
+          class="absolute top-5 right-5 z-50 flex flex-col items-center justify-center bg-white text-offblack outline-0 size-10 rounded-full rotate-45 before:content-[''] before:absolute before:w-px before:h-1/2 before:bg-current before:rounded-full after:content-[''] after:absolute after:w-1/2 after:h-px after:bg-current after:rounded-full"
           type="button"
           @click="close"
         >

@@ -43,15 +43,7 @@ const lineColourStyles = computed(() => {
 
 <template>
   <div
-    class="
-      ui-truths-item
-      relative
-      grid
-      grid-cols-1
-      md:grid-cols-4
-      gap-[calc(var(--app-inner-gutter)*2)]
-      md:gap-y-[calc(var(--app-inner-gutter)*4)]
-    "
+    class="ui-truths-item relative grid grid-cols-1 md:grid-cols-4 gap-[calc(var(--app-inner-gutter)*2)] md:gap-y-[calc(var(--app-inner-gutter)*4)]"
     :class="{
       'is-masked': isMasked,
       [textThemeClasses]: true,
@@ -64,41 +56,13 @@ const lineColourStyles = computed(() => {
     >
       <div
         v-if="item.title && item.copy"
-        class="
-          ui-truths-item__item
-          col-span-full
-          md:col-span-1
-          group/truths-item
-          group/expandable
-          relative
-          @container
-          rounded-full
-          text-center
-          grow
-          size-full
-          max-w-62.5
-          md:max-w-80
-          mx-auto
-          aspect-square
-          cursor-default
-        "
+        class="ui-truths-item__item col-span-full md:col-span-1 group/truths-item group/expandable relative @container rounded-full text-center grow size-full max-w-62.5 md:max-w-80 mx-auto aspect-square cursor-default"
         :style="{
           '--index': index,
         }"
       >
         <div
-          class="
-            ui-truths-item__circle
-            absolute
-            inset-0
-            size-full
-            rounded-[inherit]
-            transition-[scale]
-            duration-500
-            ease-in-out
-            -z-1
-            group-hover/truths-item:scale-110
-          "
+          class="ui-truths-item__circle absolute inset-0 size-full rounded-[inherit] transition-[scale] duration-500 ease-in-out -z-1 group-hover/truths-item:scale-110"
           :class="{
             [backgroundThemeClasses]: !isMasked,
             'bg-pink': isMasked,
@@ -106,17 +70,7 @@ const lineColourStyles = computed(() => {
         />
 
         <div
-          class="
-            relative
-            z-1
-            size-full
-            rounded-[inherit]
-            flex
-            flex-col
-            items-center
-            justify-center
-            p-[12.5%]
-          "
+          class="relative z-1 size-full rounded-[inherit] flex flex-col items-center justify-center p-[12.5%]"
           :class="{
             'opacity-0': isMasked,
           }"
@@ -136,16 +90,7 @@ const lineColourStyles = computed(() => {
 
     <div
       v-if="headline || copy"
-      class="
-        ui-truths-item__bottom
-        @container
-        col-span-full
-        md:col-span-4
-        rounded-full
-        px-[12%]
-        py-[6%]
-        text-center
-      "
+      class="ui-truths-item__bottom @container col-span-full md:col-span-4 rounded-full px-[12%] py-[6%] text-center"
       :class="{
         [backgroundThemeClasses]: !isMasked,
         'bg-pink': isMasked,

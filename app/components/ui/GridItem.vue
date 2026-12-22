@@ -23,15 +23,16 @@ const titleParts = computed(() => {
 </script>
 
 <template>
-  <div
-    class="@container p-(--app-outer-gutter) md:py-16"
-  >
+  <div class="@container p-(--app-outer-gutter) md:py-16">
     <h3 class="flex items-center justify-between gap-(--app-inner-gutter) type-h4 md:text-[min(7.25cqmin,1.75rem)]">
       <span>
-        {{ titleParts.leading }} <span class="whitespace-nowrap">{{ titleParts.last }}<IconArrowRightStem
-          v-if="hasIcon"
-          class="ml-[0.5em] inline w-[0.9em] h-auto align-baseline"
-        />
+        {{ titleParts.leading }}
+        <span class="whitespace-nowrap"
+          >{{ titleParts.last
+          }}<IconArrowRightStem
+            v-if="hasIcon"
+            class="ml-[0.5em] inline w-[0.9em] h-auto align-baseline"
+          />
         </span>
       </span>
 

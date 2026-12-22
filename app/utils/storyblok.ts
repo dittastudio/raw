@@ -13,7 +13,7 @@ const getCategoryEntry = (value?: string | string[] | number | null, entries?: E
   if (Array.isArray(entries) && value) {
     const category = Array.isArray(value) ? value[0] : value
     const entry = entries.find((entry: Entry) => entry.value === category)
-    return entry as Entry ?? undefined
+    return (entry as Entry) ?? undefined
   }
 
   return undefined
@@ -21,16 +21,7 @@ const getCategoryEntry = (value?: string | string[] | number | null, entries?: E
 
 const storyblokEditor = (search: LocationQuery) => '_storyblok' in search
 
-const imageExtensions = [
-  'jpg',
-  'jpeg',
-  'png',
-  'gif',
-  'webp',
-  'bmp',
-  'svg',
-  'avif',
-]
+const imageExtensions = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp', 'svg', 'avif']
 const videoExtensions = ['mp4', 'webm', 'ogg']
 
 const storyblokAssetType = (filename: string): 'image' | 'video' | 'other' => {
@@ -42,23 +33,19 @@ const storyblokAssetType = (filename: string): 'image' | 'video' | 'other' => {
 
   if (imageExtensions.includes(ext)) {
     return 'image'
-  }
-  else if (videoExtensions.includes(ext)) {
+  } else if (videoExtensions.includes(ext)) {
     return 'video'
   }
 
   return 'other'
 }
 
-const storyblokRichTextContent = (
-  richtext: RichTextFieldValue | null | undefined,
-): boolean => {
+const storyblokRichTextContent = (richtext: RichTextFieldValue | null | undefined): boolean => {
   const node = richtext?.content?.[0]
   return Boolean(node && 'content' in node && node.content?.length)
 }
 
-const storyblokSlug = (path: string): string =>
-  ['', '/'].includes(path) ? '/home' : path.replace(/\/+$/, '')
+const storyblokSlug = (path: string): string => (['', '/'].includes(path) ? '/home' : path.replace(/\/+$/, ''))
 
 const storyblokRangeNumber = (field: unknown): number | undefined => {
   const value = (field as { value?: string })?.value
@@ -68,32 +55,31 @@ const storyblokRangeNumber = (field: unknown): number | undefined => {
 type Media = Block<'image'> | Block<'mux_video_autoplay'> | Block<'mux_video_player'>
 
 const isImageComponent = (media: Media): media is Block<'image'> => media.component === 'image'
-const isMuxVideoAutoplayComponent = (media: Media): media is Block<'mux_video_autoplay'> => media.component === 'mux_video_autoplay'
-const isMuxVideoPlayerComponent = (media: Media): media is Block<'mux_video_player'> => media.component === 'mux_video_player'
+const isMuxVideoAutoplayComponent = (media: Media): media is Block<'mux_video_autoplay'> =>
+  media.component === 'mux_video_autoplay'
+const isMuxVideoPlayerComponent = (media: Media): media is Block<'mux_video_player'> =>
+  media.component === 'mux_video_player'
 
 type ContentTypes = StoryOf<'page' | 'post' | 'project' | 'event'>
 
-const isEvent = (
-  story: ContentTypes | null | undefined,
-): story is StoryOf<'event'> => Boolean(story?.content?.component === 'event')
+const isEvent = (story: ContentTypes | null | undefined): story is StoryOf<'event'> =>
+  Boolean(story?.content?.component === 'event')
 
-const isPage = (
-  story: ContentTypes | null | undefined,
-): story is StoryOf<'page'> => Boolean(story?.content?.component === 'page')
+const isPage = (story: ContentTypes | null | undefined): story is StoryOf<'page'> =>
+  Boolean(story?.content?.component === 'page')
 
-const isPost = (
-  story: ContentTypes | null | undefined,
-): story is StoryOf<'post'> => Boolean(story?.content?.component === 'post')
+const isPost = (story: ContentTypes | null | undefined): story is StoryOf<'post'> =>
+  Boolean(story?.content?.component === 'post')
 
-const isProject = (
-  story: ContentTypes | null | undefined,
-): story is StoryOf<'project'> => Boolean(story?.content?.component === 'project')
+const isProject = (story: ContentTypes | null | undefined): story is StoryOf<'project'> =>
+  Boolean(story?.content?.component === 'project')
 
 type ContentTypeBlocks = NonNullable<Block<'page' | 'event' | 'project'>['blocks']>
 type ContentTypeBlock = ContentTypeBlocks[number]
 type ContentTypeBlockWithMedia = Extract<ContentTypeBlock, { media?: unknown }>
 
-const isBlockWithMedia = (block: ContentTypeBlock): block is ContentTypeBlockWithMedia => 'media' in block && Array.isArray(block.media) && block.media.length > 0
+const isBlockWithMedia = (block: ContentTypeBlock): block is ContentTypeBlockWithMedia =>
+  'media' in block && Array.isArray(block.media) && block.media.length > 0
 
 const blockHelpers = <T extends { content: { blocks?: ContentTypeBlocks | null } }>(story: T) => {
   const blocks = story.content.blocks
@@ -118,7 +104,11 @@ const blockHelpers = <T extends { content: { blocks?: ContentTypeBlocks | null }
       return false
     }
 
-    return isBlockWithMedia(block) && ['block_testimonials', 'block_ticker', 'block_hover_list'].includes(block.component) && block.media?.[0]
+    return (
+      isBlockWithMedia(block) &&
+      ['block_testimonials', 'block_ticker', 'block_hover_list'].includes(block.component) &&
+      block.media?.[0]
+    )
   }
 
   const checkMediaIsFull = (index: number) => {
@@ -138,10 +128,7 @@ const blockHelpers = <T extends { content: { blocks?: ContentTypeBlocks | null }
   }
 }
 
-const storyblokImage = (
-  filename: string | null | undefined,
-  modifiers?: Partial<ImageModifiers> | undefined,
-): string => {
+const storyblokImage = (filename: string | null | undefined, modifiers?: Partial<ImageModifiers>): string => {
   const image = useImage()
 
   const path = image(filename ?? '', {
@@ -157,9 +144,7 @@ const storyblokImage = (
   return path
 }
 
-const storyblokImageDimensions = (
-  filename: string | null | undefined,
-): { width: number, height: number } => {
+const storyblokImageDimensions = (filename: string | null | undefined): { width: number; height: number } => {
   if (!filename?.length) {
     return {
       width: 0,

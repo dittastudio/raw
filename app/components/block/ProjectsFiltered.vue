@@ -6,14 +6,19 @@ interface Props {
 }
 
 const { block } = defineProps<Props>()
-const storyblokApi = useStoryblokApi()
+const storyblokClient = useStoryblokClient()
 const route = useRoute()
 
-const { data: projectCategories } = await useAsyncData('project-categories', async () => await storyblokApi.get(`cdn/datasource_entries`, {
-  datasource: 'project-category',
-}))
+const { data: projectCategories } = await useAsyncData('project-categories', async () => {
+  const { data } = await storyblokClient.datasourceEntries.list({
+    query: { datasource: 'project-category' },
+    throwOnError: true,
+  })
 
-const categories = computed(() => projectCategories.value?.data.datasource_entries || [])
+  return data.datasource_entries
+})
+
+const categories = computed(() => projectCategories.value ?? [])
 
 const currentCategory = computed(() => {
   const query = Array.isArray(route.query.category) ? route.query.category[0] : route.query.category
@@ -21,8 +26,12 @@ const currentCategory = computed(() => {
 })
 
 const projects = computed(() => {
-  const items = Array.isArray(block.projects) ? (block.projects as Relation<'project'>[]).filter(item => typeof item !== 'string') : []
-  return currentCategory.value ? items.filter(project => project.content?.category === currentCategory.value?.value) : items
+  const items = Array.isArray(block.projects)
+    ? (block.projects as Relation<'project'>[]).filter((item) => typeof item !== 'string')
+    : []
+  return currentCategory.value
+    ? items.filter((project) => project.content?.category === currentCategory.value?.value)
+    : items
 })
 
 const setSizes = (isLarge: boolean) => {
@@ -67,7 +76,13 @@ const setSizes = (isLarge: boolean) => {
                 :key="applied.item?.name ?? 'all'"
                 class="type-display-28 wrapper-max"
               >
-                {{ applied.item?.name ? applied.item.name === 'All' ? 'All Projects' : applied.item.name : 'All Projects' }}
+                {{
+                  applied.item?.name
+                    ? applied.item.name === 'All'
+                      ? 'All Projects'
+                      : applied.item.name
+                    : 'All Projects'
+                }}
               </h2>
             </Transition>
 
@@ -129,10 +144,19 @@ const setSizes = (isLarge: boolean) => {
                     #media
                   >
                     <NuxtImg
-                      v-if="isImageComponent(project.content.preview_media[0]) && project.content.preview_media[0].image?.filename && storyblokAssetType(project.content.preview_media[0].image.filename) === 'image'"
+                      v-if="
+                        isImageComponent(project.content.preview_media[0]) &&
+                        project.content.preview_media[0].image?.filename &&
+                        storyblokAssetType(project.content.preview_media[0].image.filename) === 'image'
+                      "
                       class="block w-full object-cover aspect-video"
                       :src="project.content.preview_media[0].image.filename"
-                      :alt="project.content.preview_media[0].image.alt || project.content.preview_headline || project.name || ''"
+                      :alt="
+                        project.content.preview_media[0].image.alt ||
+                        project.content.preview_headline ||
+                        project.name ||
+                        ''
+                      "
                       :width="16"
                       :height="9"
                       :sizes="setSizes(index % 3 === 2)"
@@ -140,15 +164,22 @@ const setSizes = (isLarge: boolean) => {
                     />
 
                     <UiMuxVideo
-                      v-else-if="isMuxVideoAutoplayComponent(project.content.preview_media[0]) && project.content.preview_media[0].video?.playbackId"
+                      v-else-if="
+                        isMuxVideoAutoplayComponent(project.content.preview_media[0]) &&
+                        project.content.preview_media[0].video?.playbackId
+                      "
                       class="block w-full object-cover aspect-video"
                       :playback-id="project.content.preview_media[0].video.playbackId"
-                      :poster="project.content.preview_media[0].poster?.filename ? storyblokImage(project.content.preview_media[0].poster.filename, {
-                        width: 1600,
-                        height: 900,
-                        format: 'webp',
-                        quality: 80,
-                      }) : null"
+                      :poster="
+                        project.content.preview_media[0].poster?.filename
+                          ? storyblokImage(project.content.preview_media[0].poster.filename, {
+                              width: 1600,
+                              height: 900,
+                              format: 'webp',
+                              quality: 80,
+                            })
+                          : null
+                      "
                       playsinline
                       autoplay
                       muted

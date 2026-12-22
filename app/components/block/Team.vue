@@ -19,7 +19,7 @@ const { block } = defineProps<Props>()
       :key="team._uid"
       :title="team.title"
       :people="team.people"
-      :accent="(block.accent as Themes)"
+      :accent="block.accent as Themes"
     />
   </div>
 </template>

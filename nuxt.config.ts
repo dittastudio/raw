@@ -1,7 +1,6 @@
-import type { ISbLink } from 'storyblok-js-client'
 import { fileURLToPath } from 'node:url'
+import { createApiClient } from '@storyblok/api-client'
 import tailwindcss from '@tailwindcss/vite'
-import StoryblokClient from 'storyblok-js-client'
 import svgLoader from 'vite-svg-loader'
 
 const isSpa = process.env.IS_SPA === 'true'
@@ -9,13 +8,13 @@ const isSpa = process.env.IS_SPA === 'true'
 export default defineNuxtConfig({
   modules: [
     '@nuxtjs/seo',
-    '@nuxt/eslint',
     '@nuxt/image',
     '@regle/nuxt',
     '@pinia/nuxt',
     'pinia-plugin-persistedstate/nuxt',
     'lenis/nuxt',
-    ['@storyblok/nuxt', { accessToken: process.env.NUXT_STORYBLOK_TOKEN, componentsDir: '' }],
+    // The client is created in app/plugins/storyblok.ts, so the module doesn't add its own.
+    ['@storyblok/nuxt', { enableSudoMode: true, componentsDir: '' }],
     ['nuxt-gtag', { id: 'G-P5WQCFSK22', initMode: 'manual' }],
   ],
   ssr: !isSpa,
@@ -32,7 +31,7 @@ export default defineNuxtConfig({
         { name: 'msapplication-TileColor', content: '#ffffff' },
         { name: 'theme-color', content: '#ffffff' },
         { name: 'apple-mobile-web-app-title', content: 'RAW' },
-        { 'http-equiv': 'content-language', 'content': 'en-GB' },
+        { 'http-equiv': 'content-language', content: 'en-GB' },
       ],
       link: [
         { rel: 'icon', href: '/favicon.ico', sizes: '32x32' },
@@ -46,10 +45,10 @@ export default defineNuxtConfig({
       ],
     },
   },
-  css: ['~/assets/css/app.css'],
+  css: ['@/assets/css/app.css'],
   vue: {
     compilerOptions: {
-      isCustomElement: tag => tag.startsWith('mux-'),
+      isCustomElement: (tag) => tag.startsWith('mux-'),
     },
   },
   site: {
@@ -85,7 +84,7 @@ export default defineNuxtConfig({
       crawlLinks: !isSpa,
       routes: isSpa ? [] : ['/'],
       autoSubfolderIndex: false,
-      ignore: [route => route.includes('?')],
+      ignore: [(route) => route.includes('?')],
     },
   },
   vite: {
@@ -130,29 +129,24 @@ export default defineNuxtConfig({
         return
       }
 
-      const storyblokApi = new StoryblokClient({
-        accessToken: process.env.NUXT_STORYBLOK_TOKEN,
+      const storyblokClient = createApiClient({
+        accessToken: process.env.NUXT_STORYBLOK_TOKEN ?? '',
         region: 'eu',
       })
 
-      const links: ISbLink[] = await storyblokApi.getAll('cdn/links', {
-        version: 'published',
-        starts_with: 'posts/',
-        per_page: 1000,
+      const links = storyblokClient.links.iterate({
+        query: {
+          version: 'published',
+          starts_with: 'posts/',
+          per_page: 1000,
+        },
       })
 
-      for (const link of links) {
+      for await (const link of links) {
         if (!link.is_folder && link.published) {
           routes.add(`/${link.slug}`)
         }
       }
-    },
-  },
-  eslint: {
-    config: {
-      standalone: false,
-      stylistic: true,
-      autoInit: false,
     },
   },
   image: {
@@ -168,11 +162,11 @@ export default defineNuxtConfig({
     quality: 85,
     screens: {
       '2xs': 375,
-      'xs': 480,
-      'sm': 600,
-      'md': 800,
-      'lg': 1200,
-      'xl': 1440,
+      xs: 480,
+      sm: 600,
+      md: 800,
+      lg: 1200,
+      xl: 1440,
       '2xl': 1800,
     },
   },
@@ -186,14 +180,10 @@ export default defineNuxtConfig({
     excludeAppSources: true,
     sitemaps: {
       posts: {
-        sources: [
-          '/api/sitemap/posts',
-        ],
+        sources: ['/api/sitemap/posts'],
       },
       pages: {
-        sources: [
-          '/api/sitemap/pages',
-        ],
+        sources: ['/api/sitemap/pages'],
       },
     },
   },

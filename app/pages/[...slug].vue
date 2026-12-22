@@ -14,7 +14,7 @@ const relations: string[] = [
 
 const story = await useStory<StoryOf<'event' | 'page' | 'post' | 'project'>>(
   route.path,
-  { resolve_relations: relations },
+  { resolve_relations: relations.join(',') },
   { resolveRelations: relations },
 )
 

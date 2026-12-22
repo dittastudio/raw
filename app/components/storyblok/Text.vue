@@ -1,6 +1,6 @@
 <script lang="ts" setup>
-import type { StoryblokRichTextInput } from '@storyblok/richtext'
 import type { RichTextFieldValue } from '@storyblok/schema'
+import type { StoryblokRichTextInput } from '@storyblok/vue'
 import { StoryblokTextLink } from '#components'
 
 interface Props {

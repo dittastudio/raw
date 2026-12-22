@@ -69,8 +69,7 @@ onMounted(() => {
     (entries) => {
       if (entries[0]?.isIntersecting) {
         isAnimated.value = true
-      }
-      else {
+      } else {
         isAnimated.value = false
       }
     },
@@ -152,26 +151,8 @@ onMounted(() => {
         </g>
       </svg>
 
-      <div
-        class="
-        absolute
-        inset-0
-        flex
-        items-center
-        justify-center
-        type-h2
-        text-[min(10cqmin,29px)]
-        leading-none
-      "
-      >
-        <div
-          class="
-            relative
-            flex
-            items-baseline
-            gap-[0.1em]
-          "
-        >
+      <div class="absolute inset-0 flex items-center justify-center type-h2 text-[min(10cqmin,29px)] leading-none">
+        <div class="relative flex items-baseline gap-[0.1em]">
           {{ (animatedValue1 ?? 0).toFixed(1) }}
         </div>
       </div>

@@ -15,20 +15,12 @@ const isScreenMd = useAtMedia(getMediaQuery('md'))
 
 <template>
   <div
-    class="
-      grid
-      grid-cols-(--app-grid)
-      gap-x-(--app-inner-gutter)
-      items-center
-      py-4
-    "
-    :class="
-      {
-        'max-md:transition-opacity max-md:duration-200 max-md:ease-out': type === 'mask',
-        'max-md:opacity-0': !isOpen && type === 'mask',
-        'max-md:opacity-100': isOpen && type === 'mask',
-      }
-    "
+    class="grid grid-cols-(--app-grid) gap-x-(--app-inner-gutter) items-center py-4"
+    :class="{
+      'max-md:transition-opacity max-md:duration-200 max-md:ease-out': type === 'mask',
+      'max-md:opacity-0': !isOpen && type === 'mask',
+      'max-md:opacity-100': isOpen && type === 'mask',
+    }"
   >
     <span
       class="col-span-1 sm:col-span-2 md:col-span-3 type-h2"
@@ -40,16 +32,7 @@ const isScreenMd = useAtMedia(getMediaQuery('md'))
     </span>
 
     <h3
-      class="
-        flex
-        items-center
-        justify-between
-        gap-x-(--app-inner-gutter)
-        col-span-3
-        sm:col-span-6
-        md:col-span-5
-        type-h2
-      "
+      class="flex items-center justify-between gap-x-(--app-inner-gutter) col-span-3 sm:col-span-6 md:col-span-5 type-h2"
     >
       <span
         :class="{
@@ -69,14 +52,7 @@ const isScreenMd = useAtMedia(getMediaQuery('md'))
 
     <div
       v-if="item.copy"
-      class="
-        col-start-2
-        col-span-3
-        sm:col-start-3
-        sm:col-span-6
-        md:col-span-4
-        type-p
-      "
+      class="col-start-2 col-span-3 sm:col-start-3 sm:col-span-6 md:col-span-4 type-p"
       :class="{
         'opacity-0': type === 'default',
       }"

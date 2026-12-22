@@ -6,7 +6,7 @@ interface Props {
 }
 
 const { block } = defineProps<Props>()
-const storyblokApi = useStoryblokApi()
+const storyblokClient = useStoryblokClient()
 
 interface EventPost {
   uuid: string
@@ -17,41 +17,49 @@ interface EventPost {
   eventDatetime: Block<'post'>['event_datetime']
 }
 
-const { data: events } = await useAsyncData(() => `past-events`, async () => {
-  const today = new Date().toISOString().split('T')[0] // Format: YYYY-MM-DD
+const { data: events } = await useAsyncData(
+  () => `past-events`,
+  async () => {
+    const today = new Date().toISOString().split('T')[0] // Format: YYYY-MM-DD
 
-  const { data } = await storyblokApi.get('cdn/stories', {
-    page: 1,
-    per_page: 4,
-    sort_by: 'content.event_datetime:desc',
-    version: 'published',
-    excluding_fields: 'blocks,seo_title,seo_description,seo_image',
-    filter_query: {
-      __or: [
-        { component: { in: 'event' } },
-        { category: { in: 'events' } },
-      ],
-      event_datetime: {
-        lt_date: `${today} 00:01`, // Only events before today
+    const { data } = await storyblokClient.stories.list({
+      query: {
+        page: 1,
+        per_page: 4,
+        sort_by: 'content.event_datetime:desc',
+        version: 'published',
+        excluding_fields: 'blocks,seo_title,seo_description,seo_image',
+        filter_query: {
+          __or: [{ component: { in: 'event' } }, { category: { in: 'events' } }],
+          event_datetime: {
+            lt_date: `${today} 00:01`, // Only events before today
+          },
+        },
       },
-    },
-  })
+      throwOnError: true,
+    })
 
-  return data.stories as StoryOf<'post'>[]
-}, {
-  transform: (payload: StoryOf<'post'>[]): EventPost[] => {
-    const events = payload.map(post => ({
-      uuid: post.uuid,
-      name: post.name,
-      full_slug: post.full_slug,
-      preview_image: post.content.preview_image?.filename ? post.content.preview_image : post.content.hero?.filename ? post.content.hero : undefined,
-      preview_text: post.content.preview_text,
-      eventDatetime: post.content.event_datetime,
-    }))
-
-    return events
+    return data.stories as StoryOf<'post'>[]
   },
-})
+  {
+    transform: (payload: StoryOf<'post'>[]): EventPost[] => {
+      const events = payload.map((post) => ({
+        uuid: post.uuid,
+        name: post.name,
+        full_slug: post.full_slug,
+        preview_image: post.content.preview_image?.filename
+          ? post.content.preview_image
+          : post.content.hero?.filename
+            ? post.content.hero
+            : undefined,
+        preview_text: post.content.preview_text,
+        eventDatetime: post.content.event_datetime,
+      }))
+
+      return events
+    },
+  },
+)
 </script>
 
 <template>
@@ -59,9 +67,7 @@ const { data: events } = await useAsyncData(() => `past-events`, async () => {
     v-editable="block"
     class="wrapper-max flex flex-col gap-15"
   >
-    <p class="type-h5">
-      Past events
-    </p>
+    <p class="type-h5">Past events</p>
 
     <ul class="grid grid-cols-2 lg:grid-cols-4 gap-x-(--app-inner-gutter) gap-y-(--app-outer-gutter)">
       <li

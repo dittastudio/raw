@@ -29,25 +29,29 @@ onMounted(async () => {
     return
   }
 
-  gsap.fromTo(itemRefs.value, {
-    opacity: 0,
-    scale: 0.75,
-  }, {
-    opacity: 1,
-    scale: 1,
-    duration: 1.5,
-    ease: 'expo.out',
-    stagger: {
-      amount: 0.9,
+  gsap.fromTo(
+    itemRefs.value,
+    {
+      opacity: 0,
+      scale: 0.75,
     },
-    scrollTrigger: {
-      trigger: container.value,
-      start: 'top 80%',
-      end: 'bottom 50%',
-      scrub: 1,
-      markers: false,
+    {
+      opacity: 1,
+      scale: 1,
+      duration: 1.5,
+      ease: 'expo.out',
+      stagger: {
+        amount: 0.9,
+      },
+      scrollTrigger: {
+        trigger: container.value,
+        start: 'top 80%',
+        end: 'bottom 50%',
+        scrub: 1,
+        markers: false,
+      },
     },
-  })
+  )
 })
 </script>
 
@@ -84,29 +88,12 @@ onMounted(async () => {
       <div class="@container col-span-full md:col-start-4 md:col-span-9">
         <ul
           ref="container"
-          class="
-            grid
-            grid-cols-1
-            @xs:grid-cols-2
-            @xl:grid-cols-3
-            @3xl:grid-cols-4
-            border-l
-            border-current
-          "
+          class="grid grid-cols-1 @xs:grid-cols-2 @xl:grid-cols-3 @3xl:grid-cols-4 border-l border-current"
         >
           <li
             v-for="logo in block.items"
             :key="logo._uid"
-            class="
-              w-full
-              aspect-square
-              border-t
-              border-r
-              border-b
-              border-current
-              flex
-              -mb-px
-            "
+            class="w-full aspect-square border-t border-r border-b border-current flex -mb-px"
           >
             <div
               ref="item"
