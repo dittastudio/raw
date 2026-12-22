@@ -68,8 +68,8 @@ export default defineEventHandler(async (event) => {
         { contactId },
         {
           title: 'Video Form Submission',
-          body: `<p><strong>${data.name}</strong> (${data.email}) filled out the form on your video <strong>${data.videoName || 'N/A'}</strong></p>
-<p><strong>Details:</strong><br>Playback Id: ${data.videoPlaybackId || 'N/A'}<br>URL: ${videoUrl || 'N/A'}</p>`,
+          body: `<p><strong>${escapeHtml(data.name)}</strong> (${escapeHtml(data.email)}) filled out the form on your video <strong>${escapeHtml(data.videoName || 'N/A')}</strong></p>
+<p><strong>Details:</strong><br>Playback Id: ${escapeHtml(data.videoPlaybackId || 'N/A')}<br>URL: ${escapeHtml(videoUrl || 'N/A')}</p>`,
         },
       )
     }

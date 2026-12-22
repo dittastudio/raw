@@ -3,6 +3,15 @@ import type { Story } from '#storyblok-schema'
 
 type UseAsyncDataOptions = Omit<Parameters<typeof useAsyncStoryblok>[1], 'api' | 'bridge'>
 
+// Route paths are percent-encoded, and the Storyblok client encodes the slug again.
+const decodeSlug = (slug: string) => {
+  try {
+    return decodeURIComponent(slug)
+  } catch {
+    return slug
+  }
+}
+
 export async function useStory<T extends Story = Story>(
   slug: string = '',
   api: StoryblokStoryQuery = {},
@@ -15,7 +24,7 @@ export async function useStory<T extends Story = Story>(
   const isDraft = runtimeConfig.public.STORYBLOK_VERSION !== 'published'
   // const cv = useState('storyblok-cv', () => Date.now())
 
-  const { story, error } = await useAsyncStoryblok(storyblokSlug(slug).replace(/^\/+/, ''), {
+  const { story, error } = await useAsyncStoryblok(decodeSlug(storyblokSlug(slug)).replace(/^\/+/, ''), {
     api: {
       version: isDraft ? 'draft' : 'published',
       // cv: isDraft ? cv.value : undefined,

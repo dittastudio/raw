@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url'
 import { createApiClient } from '@storyblok/api-client'
 import tailwindcss from '@tailwindcss/vite'
 import svgLoader from 'vite-svg-loader'
+import { collectStoryblokItems } from './server/utils/storyblokWalk'
 
 const isSpa = process.env.IS_SPA === 'true'
 
@@ -134,15 +135,18 @@ export default defineNuxtConfig({
         region: 'eu',
       })
 
-      const links = storyblokClient.links.iterate({
-        query: {
-          version: 'published',
-          starts_with: 'posts/',
-          per_page: 1000,
-        },
-      })
+      const links = await collectStoryblokItems((cv) =>
+        storyblokClient.links.iterate({
+          query: {
+            version: 'published',
+            cv,
+            starts_with: 'posts/',
+            per_page: 1000,
+          },
+        }),
+      )
 
-      for await (const link of links) {
+      for (const link of links) {
         if (!link.is_folder && link.published) {
           routes.add(`/${link.slug}`)
         }

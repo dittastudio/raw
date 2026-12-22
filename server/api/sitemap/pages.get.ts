@@ -12,16 +12,19 @@ export default defineSitemapEventHandler(async () => {
   try {
     const pages: SitemapUrlInput[] = []
 
-    const stories = storyblokClient.stories.iterate({
-      query: {
-        version: 'published',
-        per_page: 100,
-        excluding_slugs: 'settings,posts*,people*',
-        excluding_fields: 'blocks,hero,seo_title,category,author,seo_description,seo_image',
-      },
-    })
+    const stories = await collectStoryblokItems((cv) =>
+      storyblokClient.stories.iterate({
+        query: {
+          version: 'published',
+          cv,
+          per_page: 100,
+          excluding_slugs: 'settings,posts*,people*',
+          excluding_fields: 'blocks,hero,seo_title,category,author,seo_description,seo_image',
+        },
+      }),
+    )
 
-    for await (const story of stories) {
+    for (const story of stories) {
       pages.push({
         loc: story.slug === 'home' ? '/' : `/${story.full_slug}`,
         lastmod: story.updated_at ?? undefined,

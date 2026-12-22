@@ -41,6 +41,13 @@ const handleScroll = (lenis: Lenis) => {
 
   hasScrolled.value = scrollPos > triggerPoint
 
+  // Always reveal the header at the top, even if the only emit to get here has no velocity.
+  if (!hasScrolled.value) {
+    hasScrolledUp.value = false
+    hasScrolledDown.value = false
+    return
+  }
+
   // Lenis emits once more when a scroll settles, still carrying the old direction.
   if (lenis.velocity === 0) {
     return
@@ -48,12 +55,12 @@ const handleScroll = (lenis: Lenis) => {
 
   if (lenis.direction === -1) {
     // Scrolling up
-    hasScrolledUp.value = scrollPos > triggerPoint
+    hasScrolledUp.value = true
     hasScrolledDown.value = false
   } else if (lenis.direction === 1) {
     // Scrolling down
     hasScrolledUp.value = false
-    hasScrolledDown.value = scrollPos > triggerPoint
+    hasScrolledDown.value = true
   }
 }
 
