@@ -23,6 +23,8 @@ const hasScrolledDown = ref(false)
 const { isHeaderOpen, activeTheme } = storeToRefs(appStore)
 const { setHeaderMenu, toggleHeaderMenu } = appStore
 
+const triggerPoint = 50
+
 const resetScrollHeader = () => {
   hasScrolled.value = false
   hasScrolledUp.value = false
@@ -35,10 +37,14 @@ const onHeaderHover = () => {
 }
 
 const handleScroll = (lenis: Lenis) => {
-  const triggerPoint = 50
   const scrollPos = lenis.scroll
 
   hasScrolled.value = scrollPos > triggerPoint
+
+  // Lenis emits once more when a scroll settles, still carrying the old direction.
+  if (lenis.velocity === 0) {
+    return
+  }
 
   if (lenis.direction === -1) {
     // Scrolling up
@@ -50,6 +56,45 @@ const handleScroll = (lenis: Lenis) => {
     hasScrolledDown.value = scrollPos > triggerPoint
   }
 }
+
+const nextFrame = () => new Promise((resolve) => requestAnimationFrame(resolve))
+
+const stripQuery = (fullPath: string) => fullPath.split(/[?#]/)[0]
+
+const revealHeader = async () => {
+  const { fullPath } = route
+
+  // Stop any leftover momentum before the router moves the page.
+  lenis.value?.reset()
+
+  // Nuxt sets the scroll position in the frame after the old page has left.
+  await nextFrame()
+  await nextFrame()
+
+  if (route.fullPath !== fullPath) {
+    return
+  }
+
+  if (window.scrollY > triggerPoint) {
+    // Landed part-way down (going back, or a hash link), so tuck the header away
+    // and only reveal its contents once it's off screen.
+    hasScrolled.value = true
+    hasScrolledUp.value = false
+    hasScrolledDown.value = true
+
+    await wait(300)
+
+    if (route.fullPath !== fullPath) {
+      return
+    }
+  } else {
+    resetScrollHeader()
+  }
+
+  ready.value = true
+}
+
+const stopTransitionHook = useNuxtApp().hook('page:transition:finish', revealHeader)
 
 const hasNotScrolledThemeClasses = computed(() => (activeTheme.value === 'dark' ? 'text-offwhite' : 'text-offblack'))
 
@@ -87,15 +132,26 @@ onMounted(async () => {
 })
 
 onUnmounted(() => {
+  stopTransitionHook()
   window.removeEventListener('keydown', handleKeydown)
 })
 
 watch(
   () => route.fullPath,
-  async () => {
+  async (fullPath, previousFullPath) => {
     ready.value = false
 
+    // New pages are picked up by revealHeader once the old one has left. Query and hash
+    // changes (filters, pagination) stay on the same page, so there's no transition to wait for.
+    if (stripQuery(fullPath) !== stripQuery(previousFullPath)) {
+      return
+    }
+
     await wait(600)
+
+    if (route.fullPath !== fullPath) {
+      return
+    }
 
     resetScrollHeader()
     ready.value = true
