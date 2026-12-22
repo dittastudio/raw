@@ -131,7 +131,7 @@ defineExpose({
                 <FormMessages
                   v-if="r$.name.$error"
                   :messages="r$.name.$errors"
-                  class="type-mono-12 text-red mt-2"
+                  class="type-mono-12 text-red mt-2 text-left"
                 />
               </FormField>
 
@@ -150,7 +150,7 @@ defineExpose({
                 <FormMessages
                   v-if="r$.email.$error"
                   :messages="r$.email.$errors"
-                  class="type-mono-12 text-red mt-2"
+                  class="type-mono-12 text-red mt-2 text-left"
                 />
               </FormField>
             </div>
