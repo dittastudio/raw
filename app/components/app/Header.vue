@@ -141,12 +141,21 @@ watch(
   async (fullPath, previousFullPath) => {
     ready.value = false
 
-    // New pages are picked up by revealHeader once the old one has left. Query and hash
-    // changes (filters, pagination) stay on the same page, so there's no transition to wait for.
+    // New pages are picked up by revealHeader once the old one has left. If a second click
+    // interrupts a page that's still loading, the old one can leave before the route changes,
+    // so reveal the header here if it's still hidden after the transition should have ended.
     if (stripQuery(fullPath) !== stripQuery(previousFullPath)) {
+      await wait(1000)
+
+      if (route.fullPath === fullPath && !ready.value) {
+        await revealHeader()
+      }
+
       return
     }
 
+    // Query and hash changes (filters, pagination) stay on the same page, so there's no
+    // transition to wait for.
     await wait(600)
 
     if (route.fullPath !== fullPath) {
