@@ -19,6 +19,13 @@ const decide = (decision: 'accept' | 'decline') => {
   cookiesDialog.value?.close()
 }
 
+// Returning visitors who already accepted don't see the dialog, so start gtag for them here.
+onMounted(() => {
+  if (appStore.cookieConsent === 'accepted' && !storyblokEditor(route.query)) {
+    initialize()
+  }
+})
+
 const globalClasses = computed(() => ({
   'is-storyblok-editor': storyblokEditor(route.query),
 }))
