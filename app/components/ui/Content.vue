@@ -12,15 +12,7 @@ interface Props {
   ctaTheme?: Themes
 }
 
-const {
-  title,
-  headline,
-  copy,
-  cta,
-  ctaTitle,
-  ctaType = 'solid',
-  ctaTheme = 'light',
-} = defineProps<Props>()
+const { title, headline, copy, cta, ctaTitle, ctaType = 'solid', ctaTheme = 'light' } = defineProps<Props>()
 </script>
 
 <template>
@@ -50,7 +42,8 @@ const {
       v-if="storyblokRichTextContent(copy) || cta?.cached_url"
       class="prose-p flex flex-col gap-10 items-start"
       :class="{
-        'col-start-2 col-span-3 sm:col-start-5 sm:col-span-4 md:col-start-9 md:col-span-4 lg:col-start-9 lg:col-span-3': storyblokRichTextContent(copy),
+        'col-start-2 col-span-3 sm:col-start-5 sm:col-span-4 md:col-start-9 md:col-span-4 lg:col-start-9 lg:col-span-3':
+          storyblokRichTextContent(copy),
         'col-start-1 col-span-full md:col-start-4': !storyblokRichTextContent(copy),
       }"
     >

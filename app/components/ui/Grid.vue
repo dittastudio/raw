@@ -125,26 +125,13 @@ const accentMaskClasses = computed(() => {
     <div class="relative overflow-hidden border-t border-b border-current">
       <ul
         ref="listEl"
-        class="
-          ui-grid__list
-          ui-grid__list--default
-          flex
-          flex-col
-          gap-px
-          md:flex-row
-          md:flex-wrap
-          bg-current
-        "
+        class="ui-grid__list ui-grid__list--default flex flex-col gap-px md:flex-row md:flex-wrap bg-current"
         @mouseleave="handleListExit"
       >
         <li
           v-for="(item, index) in items"
           :key="item._uid"
-          class="
-            ui-grid__item
-            select-none
-            cursor-default
-          "
+          class="ui-grid__item select-none cursor-default"
           :class="getThemeClasses[theme]"
           @click="!isScreenMd && toggleItem(index)"
           @mouseenter="setMaskClip"
@@ -159,19 +146,7 @@ const accentMaskClasses = computed(() => {
       </ul>
 
       <ul
-        class="
-          ui-grid__list
-          ui-grid__list--mask
-          flex
-          flex-col
-          gap-px
-          absolute
-          inset-0
-          z-1
-          pointer-events-none
-          md:flex-row
-          md:flex-wrap
-        "
+        class="ui-grid__list ui-grid__list--mask flex flex-col gap-px absolute inset-0 z-1 pointer-events-none md:flex-row md:flex-wrap"
         :class="{ 'is-transitioning': maskTransitionEnabled }"
         :style="maskStyle"
         aria-hidden="true"
@@ -179,18 +154,8 @@ const accentMaskClasses = computed(() => {
         <li
           v-for="(item, index) in items"
           :key="item._uid"
-          class="
-            ui-grid__item
-            select-none
-            cursor-default
-            transition-[color,background-color]
-            duration-200
-            ease-out
-          "
-          :class="[
-            item.copy && openIndex === index ? accentIsOpenClasses : '',
-            accentMaskClasses,
-          ]"
+          class="ui-grid__item select-none cursor-default transition-[color,background-color] duration-200 ease-out"
+          :class="[item.copy && openIndex === index ? accentIsOpenClasses : '', accentMaskClasses]"
           @click="item.copy && !isScreenMd && toggleItem(index)"
         >
           <UiGridItem
@@ -211,12 +176,7 @@ const accentMaskClasses = computed(() => {
 .ui-grid__list--mask {
   @variant md {
     opacity: var(--mask-opacity, 0);
-    clip-path: inset(
-      var(--clip-top, 0)
-      var(--clip-right, 100%)
-      var(--clip-bottom, 100%)
-      var(--clip-left, 0)
-    );
+    clip-path: inset(var(--clip-top, 0) var(--clip-right, 100%) var(--clip-bottom, 100%) var(--clip-left, 0));
     transition: opacity 0.2s var(--ease-in-out);
 
     &.is-transitioning {
@@ -238,8 +198,8 @@ const accentMaskClasses = computed(() => {
     flex-basis: calc(25% - 1px);
   }
 
-  &:first-child:nth-last-child(4n+1),
-  &:first-child:nth-last-child(4n+1) ~ &,
+  &:first-child:nth-last-child(4n + 1),
+  &:first-child:nth-last-child(4n + 1) ~ &,
   &:first-child:nth-last-child(3n),
   &:first-child:nth-last-child(3n) ~ & {
     @variant md {

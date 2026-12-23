@@ -18,18 +18,17 @@ export default defineEventHandler(async () => {
     // We don't need the whole payload, so filter and trim off what's unused.
     // Ensure however that the data is in the original structure/shape.
     const items = assets.data
-      .filter(asset => asset.status === 'ready' && asset.playback_ids?.find(id => id.policy === 'public'))
-      .map(asset => ({
+      .filter((asset) => asset.status === 'ready' && asset.playback_ids?.find((id) => id.policy === 'public'))
+      .map((asset) => ({
         id: asset.id,
         playback_ids: asset.playback_ids,
         meta: asset.meta,
-        tracks: asset.tracks?.filter(track => track.type === 'video'),
+        tracks: asset.tracks?.filter((track) => track.type === 'video'),
         created_at: asset.created_at,
       }))
 
     return items ?? []
-  }
-  catch (error: any) {
+  } catch (error: any) {
     throw createError({
       statusCode: 500,
       statusMessage: `Failed to fetch Mux assets: ${error.message}`,

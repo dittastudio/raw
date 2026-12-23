@@ -20,19 +20,22 @@ interface Emits {
 
 const emit = defineEmits<Emits>()
 
-const { r$ } = useRegle({
-  name: '',
-  email: '',
-}, {
-  name: {
-    ruleRequired,
-    $autoDirty: true,
+const { r$ } = useRegle(
+  {
+    name: '',
+    email: '',
   },
-  email: {
-    ruleRequired,
-    ruleEmail,
+  {
+    name: {
+      ruleRequired,
+      $autoDirty: true,
+    },
+    email: {
+      ruleRequired,
+      ruleEmail,
+    },
   },
-})
+)
 
 const loading = ref(false)
 
@@ -46,7 +49,13 @@ const resetForm = () => {
 
 const settings = await useStory<StoryOf<'settings'>>('/settings')
 
-const postToGhl = async (data: { name: string; email: string, videoName?: string, videoPlaybackId?: string, videoPath?: string }) => {
+const postToGhl = async (data: {
+  name: string
+  email: string
+  videoName?: string
+  videoPlaybackId?: string
+  videoPath?: string
+}) => {
   return $fetch('/api/ghl-data-capture', {
     method: 'POST',
     body: data,
@@ -72,11 +81,9 @@ const onSubmit = async () => {
     })
 
     emit('success', { name: data.name.trim(), email: data.email.trim() })
-  }
-  catch (error: any) {
+  } catch (error: any) {
     console.error(error)
-  }
-  finally {
+  } finally {
     loading.value = false
   }
 }
@@ -124,7 +131,7 @@ defineExpose({
                 <FormMessages
                   v-if="r$.name.$error"
                   :messages="r$.name.$errors"
-                  class="type-mono-12 text-red mt-2"
+                  class="type-mono-12 text-red mt-2 text-left"
                 />
               </FormField>
 
@@ -143,7 +150,7 @@ defineExpose({
                 <FormMessages
                   v-if="r$.email.$error"
                   :messages="r$.email.$errors"
-                  class="type-mono-12 text-red mt-2"
+                  class="type-mono-12 text-red mt-2 text-left"
                 />
               </FormField>
             </div>

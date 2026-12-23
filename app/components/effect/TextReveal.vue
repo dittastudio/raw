@@ -15,7 +15,14 @@ interface Props {
   trigger?: 'immediate' | 'scroll' | 'inview'
 }
 
-const { wrapper = 'div', tag = 'span', delay = 0, duration = 1, ease = 'expo.out', trigger = 'inview' } = defineProps<Props>()
+const {
+  wrapper = 'div',
+  tag = 'span',
+  delay = 0,
+  duration = 1,
+  ease = 'expo.out',
+  trigger = 'inview',
+} = defineProps<Props>()
 const text = useTemplateRef('text')
 const ready = ref(false)
 let ctx: gsap.Context | null = null
@@ -37,61 +44,60 @@ const run = async () => {
 
   ready.value = true
 
-  const isTriggerScroll = trigger === 'scroll'
-    ? {
-        scrollTrigger: {
-          trigger: text.value,
-          start: 'top 80%',
-          end: 'bottom 50%',
-          scrub: 1,
-          markers: false,
-        },
-      }
-    : {}
+  const isTriggerScroll =
+    trigger === 'scroll'
+      ? {
+          scrollTrigger: {
+            trigger: text.value,
+            start: 'top 80%',
+            end: 'bottom 50%',
+            scrub: 1,
+            markers: false,
+          },
+        }
+      : {}
 
-  const isTriggerInView = trigger === 'inview'
-    ? {
-        scrollTrigger: {
-          trigger: text.value,
-          start: 'top 80%',
-          markers: false,
-        },
-      }
-    : {}
+  const isTriggerInView =
+    trigger === 'inview'
+      ? {
+          scrollTrigger: {
+            trigger: text.value,
+            start: 'top 80%',
+            markers: false,
+          },
+        }
+      : {}
 
   const el = text.value
 
   ctx = gsap.context(() => {
-    SplitText.create(
-      el.children,
-      {
-        type: 'lines',
-        autoSplit: true,
-        onSplit: (self) => {
-          return gsap.from(self.lines, {
-            duration,
-            autoAlpha: 0,
-            yPercent: 100,
-            stagger: 0.1,
-            ease,
-            force3D: true,
-            immediateRender: true,
-            onComplete: () => {
-              gsap.set(self.lines, { clearProps: 'transform' })
+    SplitText.create(el.children, {
+      type: 'lines',
+      autoSplit: true,
+      onSplit: (self) => {
+        return gsap.from(self.lines, {
+          duration,
+          autoAlpha: 0,
+          yPercent: 100,
+          stagger: 0.1,
+          ease,
+          force3D: true,
+          immediateRender: true,
+          onComplete: () => {
+            gsap.set(self.lines, { clearProps: 'transform' })
 
-              self.lines.forEach((line: Element) => {
-                (line as HTMLElement).parentElement?.style.removeProperty('overflow')
-              })
-            },
-            ...isTriggerScroll,
-            ...isTriggerInView,
-          })
-        },
-        mask: 'lines',
-        tag,
-        linesClass: 'lines',
+            self.lines.forEach((line: Element) => {
+              ;(line as HTMLElement).parentElement?.style.removeProperty('overflow')
+            })
+          },
+          ...isTriggerScroll,
+          ...isTriggerInView,
+        })
       },
-    )
+      mask: 'lines',
+      tag,
+      linesClass: 'lines',
+    })
   }, el)
 }
 

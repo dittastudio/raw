@@ -7,7 +7,7 @@ interface Props {
 }
 
 const { block } = defineProps<Props>()
-const storyblokApi = useStoryblokApi()
+const storyblokClient = useStoryblokClient()
 
 interface EventPost {
   uuid: string
@@ -19,42 +19,46 @@ interface EventPost {
   jaaPartnership: Block<'post'>['jaa_partnership'] | Block<'event'>['jaa_partnership']
 }
 
-const { data: event } = await useAsyncData(() => `next-event`, async () => {
-  const today = new Date().toISOString().split('T')[0] // Format: YYYY-MM-DD
+const { data: event } = await useAsyncData(
+  () => `next-event`,
+  async () => {
+    const today = new Date().toISOString().split('T')[0] // Format: YYYY-MM-DD
 
-  const { data } = await storyblokApi.get('cdn/stories', {
-    page: 1,
-    per_page: 1,
-    sort_by: 'content.event_datetime:asc',
-    version: 'published',
-    excluding_fields: 'blocks,seo_title,seo_description,seo_image',
-    filter_query: {
-      __or: [
-        { component: { in: 'event' } },
-        { category: { in: 'events' } },
-      ],
-      event_datetime: {
-        gt_date: `${today} 00:01`, // Only events after today
+    const { data } = await storyblokClient.stories.list({
+      query: {
+        page: 1,
+        per_page: 1,
+        sort_by: 'content.event_datetime:asc',
+        version: 'published',
+        excluding_fields: 'blocks,seo_title,seo_description,seo_image',
+        filter_query: {
+          __or: [{ component: { in: 'event' } }, { category: { in: 'events' } }],
+          event_datetime: {
+            gt_date: `${today} 00:01`, // Only events after today
+          },
+        },
       },
-    },
-  })
+      throwOnError: true,
+    })
 
-  return data.stories as StoryOf<'post' | 'event'>[]
-}, {
-  transform: (payload: StoryOf<'post' | 'event'>[]): EventPost | undefined => {
-    const events = payload.map(post => ({
-      uuid: post.uuid,
-      name: post.name,
-      full_slug: post.full_slug,
-      preview_image: post.content.preview_image?.filename ? post.content.preview_image : undefined,
-      preview_text: post.content.preview_text,
-      eventDatetime: post.content.event_datetime,
-      jaaPartnership: post.content.jaa_partnership,
-    }))
-
-    return events.length ? events[0] : undefined
+    return data.stories as StoryOf<'post' | 'event'>[]
   },
-})
+  {
+    transform: (payload: StoryOf<'post' | 'event'>[]): EventPost | undefined => {
+      const events = payload.map((post) => ({
+        uuid: post.uuid,
+        name: post.name,
+        full_slug: post.full_slug,
+        preview_image: post.content.preview_image?.filename ? post.content.preview_image : undefined,
+        preview_text: post.content.preview_text,
+        eventDatetime: post.content.event_datetime,
+        jaaPartnership: post.content.jaa_partnership,
+      }))
+
+      return events.length ? events[0] : undefined
+    },
+  },
+)
 </script>
 
 <template>
@@ -63,9 +67,7 @@ const { data: event } = await useAsyncData(() => `next-event`, async () => {
     class="wrapper-max grid grid-cols-(--app-grid) gap-x-(--app-inner-gutter) gap-y-10 md:gap-y-20"
   >
     <div class="col-span-full md:col-start-1 md:col-span-3">
-      <p class="type-h5">
-        Coming up
-      </p>
+      <p class="type-h5">Coming up</p>
     </div>
 
     <div class="col-span-full md:col-start-4 md:col-span-9">
@@ -130,9 +132,7 @@ const { data: event } = await useAsyncData(() => `next-event`, async () => {
       </p>
 
       <NuxtLink :to="`/${event.full_slug}`">
-        <UiButton>
-          Book tickets
-        </UiButton>
+        <UiButton> Book tickets </UiButton>
       </NuxtLink>
     </div>
   </div>

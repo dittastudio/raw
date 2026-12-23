@@ -14,7 +14,7 @@ const { slug, entries = [] } = defineProps<Props>()
 const route = useRoute()
 
 const filters = computed(() => {
-  const others = entries.map(entry => ({
+  const others = entries.map((entry) => ({
     ...entry,
     to: {
       path: route.path,
@@ -46,11 +46,12 @@ const filters = computed(() => {
 const applied = computed(() => {
   return {
     slug: route.query[slug] ?? null,
-    item: filters.value.find((filter) => {
-      const filterValue = filter.value ?? null
-      const routeValue = route.query[slug] ?? null
-      return filterValue?.toString() === routeValue?.toString()
-    }) ?? null,
+    item:
+      filters.value.find((filter) => {
+        const filterValue = filter.value ?? null
+        const routeValue = route.query[slug] ?? null
+        return filterValue?.toString() === routeValue?.toString()
+      }) ?? null,
   }
 })
 </script>

@@ -51,12 +51,7 @@ export default function useSmoothMouse(
   targetElement: Ref<HTMLElement | undefined | null>,
   options: UseSmoothMouseOptions = {},
 ) {
-  const {
-    damping = 0.1,
-    range = 1.0,
-    epsilon = 0.5,
-    roundValues = true,
-  } = options
+  const { damping = 0.1, range = 1.0, epsilon = 0.5, roundValues = true } = options
 
   const currentX = ref(0)
   const currentY = ref(0)
@@ -110,7 +105,7 @@ export default function useSmoothMouse(
     isAnimating = false
   })
 
-  const getDisplacement = (event: MouseEvent): { x: number, y: number } => {
+  const getDisplacement = (event: MouseEvent): { x: number; y: number } => {
     const { top, left, width, height } = targetElement.value!.getBoundingClientRect()
     return {
       x: (event.clientX - (left + Math.floor(width / 2))) * range,

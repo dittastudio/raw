@@ -81,28 +81,32 @@ onMounted(async () => {
     return
   }
 
-  gsap.fromTo(items, {
-    opacity: 0,
-    scale: 0.85,
-    filter: 'blur(5px)',
-    transformOrigin: 'center center',
-  }, {
-    opacity: 1,
-    scale: 1,
-    filter: 'blur(0px)',
-    duration: 1.5,
-    ease: 'expo.out',
-    stagger: {
-      amount: 0.9,
+  gsap.fromTo(
+    items,
+    {
+      opacity: 0,
+      scale: 0.85,
+      filter: 'blur(5px)',
+      transformOrigin: 'center center',
     },
-    scrollTrigger: {
-      trigger: container.value,
-      start: 'top 80%',
-      end: 'bottom 50%',
-      scrub: 1,
-      markers: false,
+    {
+      opacity: 1,
+      scale: 1,
+      filter: 'blur(0px)',
+      duration: 1.5,
+      ease: 'expo.out',
+      stagger: {
+        amount: 0.9,
+      },
+      scrollTrigger: {
+        trigger: container.value,
+        start: 'top 80%',
+        end: 'bottom 50%',
+        scrub: 1,
+        markers: false,
+      },
     },
-  })
+  )
 })
 </script>
 
@@ -127,10 +131,7 @@ onMounted(async () => {
       <li
         v-for="(image, index) in block.items"
         :key="image.id ?? image.filename"
-        :class="[
-          'grow pl-(--app-inner-gutter)',
-          block.items?.length === 4 ? 'basis-1/2' : 'basis-1/2 md:basis-1/3',
-        ]"
+        :class="['grow pl-(--app-inner-gutter)', block.items?.length === 4 ? 'basis-1/2' : 'basis-1/2 md:basis-1/3']"
       >
         <NuxtImg
           v-if="image.filename && storyblokAssetType(image.filename) === 'image'"

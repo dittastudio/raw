@@ -23,6 +23,8 @@ const hasScrolledDown = ref(false)
 const { isHeaderOpen, activeTheme } = storeToRefs(appStore)
 const { setHeaderMenu, toggleHeaderMenu } = appStore
 
+const triggerPoint = 50
+
 const resetScrollHeader = () => {
   hasScrolled.value = false
   hasScrolledUp.value = false
@@ -35,26 +37,73 @@ const onHeaderHover = () => {
 }
 
 const handleScroll = (lenis: Lenis) => {
-  const triggerPoint = 50
   const scrollPos = lenis.scroll
 
   hasScrolled.value = scrollPos > triggerPoint
 
+  // Always reveal the header at the top, even if the only emit to get here has no velocity.
+  if (!hasScrolled.value) {
+    hasScrolledUp.value = false
+    hasScrolledDown.value = false
+    return
+  }
+
+  // Lenis emits once more when a scroll settles, still carrying the old direction.
+  if (lenis.velocity === 0) {
+    return
+  }
+
   if (lenis.direction === -1) {
     // Scrolling up
-    hasScrolledUp.value = scrollPos > triggerPoint
+    hasScrolledUp.value = true
     hasScrolledDown.value = false
-  }
-  else if (lenis.direction === 1) {
+  } else if (lenis.direction === 1) {
     // Scrolling down
     hasScrolledUp.value = false
-    hasScrolledDown.value = scrollPos > triggerPoint
+    hasScrolledDown.value = true
   }
 }
 
-const hasNotScrolledThemeClasses = computed(() =>
-  activeTheme.value === 'dark' ? 'text-offwhite' : 'text-offblack',
-)
+const nextFrame = () => new Promise((resolve) => requestAnimationFrame(resolve))
+
+const stripQuery = (fullPath: string) => fullPath.split(/[?#]/)[0]
+
+const revealHeader = async () => {
+  const { fullPath } = route
+
+  // Stop any leftover momentum before the router moves the page.
+  lenis.value?.reset()
+
+  // Nuxt sets the scroll position in the frame after the old page has left.
+  await nextFrame()
+  await nextFrame()
+
+  if (route.fullPath !== fullPath) {
+    return
+  }
+
+  if (window.scrollY > triggerPoint) {
+    // Landed part-way down (going back, or a hash link), so tuck the header away
+    // and only reveal its contents once it's off screen.
+    hasScrolled.value = true
+    hasScrolledUp.value = false
+    hasScrolledDown.value = true
+
+    await wait(300)
+
+    if (route.fullPath !== fullPath) {
+      return
+    }
+  } else {
+    resetScrollHeader()
+  }
+
+  ready.value = true
+}
+
+const stopTransitionHook = useNuxtApp().hook('page:transition:finish', revealHeader)
+
+const hasNotScrolledThemeClasses = computed(() => (activeTheme.value === 'dark' ? 'text-offwhite' : 'text-offblack'))
 
 const headerThemeClasses: Record<Themes, string> = {
   dark: 'lg:bg-offblack text-offwhite',
@@ -68,9 +117,7 @@ const headerThemeClasses: Record<Themes, string> = {
 const hasScrolledThemeClasses = computed(() => headerThemeClasses[activeTheme.value])
 
 const gradientColorVar = computed(() => ({
-  '--app-header-gradient-color': activeTheme.value === 'dark'
-    ? 'var(--color-offblack)'
-    : '',
+  '--app-header-gradient-color': activeTheme.value === 'dark' ? 'var(--color-offblack)' : '',
 }))
 
 const handleKeydown = (event: KeyboardEvent) => {
@@ -92,17 +139,40 @@ onMounted(async () => {
 })
 
 onUnmounted(() => {
+  stopTransitionHook()
   window.removeEventListener('keydown', handleKeydown)
 })
 
-watch(() => route.fullPath, async () => {
-  ready.value = false
+watch(
+  () => route.fullPath,
+  async (fullPath, previousFullPath) => {
+    ready.value = false
 
-  await wait(600)
+    // New pages are picked up by revealHeader once the old one has left. If a second click
+    // interrupts a page that's still loading, the old one can leave before the route changes,
+    // so reveal the header here if it's still hidden after the transition should have ended.
+    if (stripQuery(fullPath) !== stripQuery(previousFullPath)) {
+      await wait(1000)
 
-  resetScrollHeader()
-  ready.value = true
-})
+      if (route.fullPath === fullPath && !ready.value) {
+        await revealHeader()
+      }
+
+      return
+    }
+
+    // Query and hash changes (filters, pagination) stay on the same page, so there's no
+    // transition to wait for.
+    await wait(600)
+
+    if (route.fullPath !== fullPath) {
+      return
+    }
+
+    resetScrollHeader()
+    ready.value = true
+  },
+)
 
 const isScreenLg = useAtMedia(getMediaQuery('lg'))
 
@@ -134,17 +204,9 @@ watchEffect(() => {
         :class="{
           [hasNotScrolledThemeClasses]: !hasScrolled,
           [hasScrolledThemeClasses]: hasScrolled && ready,
-        } "
+        }"
       >
-        <div
-          class="
-            wrapper
-            flex
-            flex-row
-            items-center
-            justify-between
-          "
-        >
+        <div class="wrapper flex flex-row items-center justify-between">
           <NuxtLink
             class="header__logo p-(--app-outer-gutter) -mx-(--app-outer-gutter) md:-mx-(--app-outer-gutter)"
             to="/"
@@ -214,27 +276,25 @@ watchEffect(() => {
     z-index: -1;
     pointer-events: none;
     transform: translateZ(0);
-    background-image:
-      linear-gradient(
-        to bottom,
-        --alpha(var(--app-header-gradient-color) / 100%) 0%,
-        --alpha(var(--app-header-gradient-color) / 98.7%) 8.1%,
-        --alpha(var(--app-header-gradient-color) / 95.1%) 15.5%,
-        --alpha(var(--app-header-gradient-color) / 89.6%) 22.5%,
-        --alpha(var(--app-header-gradient-color) / 82.5%) 29%,
-        --alpha(var(--app-header-gradient-color) / 74.1%) 35.3%,
-        --alpha(var(--app-header-gradient-color) / 64.8%) 41.2%,
-        --alpha(var(--app-header-gradient-color) / 55%) 47.1%,
-        --alpha(var(--app-header-gradient-color) / 45%) 52.9%,
-        --alpha(var(--app-header-gradient-color) / 35.2%) 58.8%,
-        --alpha(var(--app-header-gradient-color) / 25.9%) 64.7%,
-        --alpha(var(--app-header-gradient-color) / 17.5%) 71%,
-        --alpha(var(--app-header-gradient-color) / 10.4%) 77.5%,
-        --alpha(var(--app-header-gradient-color) / 4.9%) 84.5%,
-        --alpha(var(--app-header-gradient-color) / 1.3%) 91.9%,
-        --alpha(var(--app-header-gradient-color) / 0%) 100%
-      )
-    ;
+    background-image: linear-gradient(
+      to bottom,
+      --alpha(var(--app-header-gradient-color) / 100%) 0%,
+      --alpha(var(--app-header-gradient-color) / 98.7%) 8.1%,
+      --alpha(var(--app-header-gradient-color) / 95.1%) 15.5%,
+      --alpha(var(--app-header-gradient-color) / 89.6%) 22.5%,
+      --alpha(var(--app-header-gradient-color) / 82.5%) 29%,
+      --alpha(var(--app-header-gradient-color) / 74.1%) 35.3%,
+      --alpha(var(--app-header-gradient-color) / 64.8%) 41.2%,
+      --alpha(var(--app-header-gradient-color) / 55%) 47.1%,
+      --alpha(var(--app-header-gradient-color) / 45%) 52.9%,
+      --alpha(var(--app-header-gradient-color) / 35.2%) 58.8%,
+      --alpha(var(--app-header-gradient-color) / 25.9%) 64.7%,
+      --alpha(var(--app-header-gradient-color) / 17.5%) 71%,
+      --alpha(var(--app-header-gradient-color) / 10.4%) 77.5%,
+      --alpha(var(--app-header-gradient-color) / 4.9%) 84.5%,
+      --alpha(var(--app-header-gradient-color) / 1.3%) 91.9%,
+      --alpha(var(--app-header-gradient-color) / 0%) 100%
+    );
 
     opacity: 0;
     transition: opacity 0.3s var(--ease-out);
@@ -313,14 +373,30 @@ watchEffect(() => {
     opacity: 1;
     translate: 0 0 0;
 
-    &:nth-child(1) { transition-delay: calc(var(--header-pre-delay) + (var(--header-delay) * 1));}
-    &:nth-child(2) { transition-delay: calc(var(--header-pre-delay) + (var(--header-delay) * 2));}
-    &:nth-child(3) { transition-delay: calc(var(--header-pre-delay) + (var(--header-delay) * 3));}
-    &:nth-child(4) { transition-delay: calc(var(--header-pre-delay) + (var(--header-delay) * 4));}
-    &:nth-child(5) { transition-delay: calc(var(--header-pre-delay) + (var(--header-delay) * 5));}
-    &:nth-child(6) { transition-delay: calc(var(--header-pre-delay) + (var(--header-delay) * 6));}
-    &:nth-child(7) { transition-delay: calc(var(--header-pre-delay) + (var(--header-delay) * 7));}
-    &:nth-child(8) { transition-delay: calc(var(--header-pre-delay) + (var(--header-delay) * 8));}
+    &:nth-child(1) {
+      transition-delay: calc(var(--header-pre-delay) + (var(--header-delay) * 1));
+    }
+    &:nth-child(2) {
+      transition-delay: calc(var(--header-pre-delay) + (var(--header-delay) * 2));
+    }
+    &:nth-child(3) {
+      transition-delay: calc(var(--header-pre-delay) + (var(--header-delay) * 3));
+    }
+    &:nth-child(4) {
+      transition-delay: calc(var(--header-pre-delay) + (var(--header-delay) * 4));
+    }
+    &:nth-child(5) {
+      transition-delay: calc(var(--header-pre-delay) + (var(--header-delay) * 5));
+    }
+    &:nth-child(6) {
+      transition-delay: calc(var(--header-pre-delay) + (var(--header-delay) * 6));
+    }
+    &:nth-child(7) {
+      transition-delay: calc(var(--header-pre-delay) + (var(--header-delay) * 7));
+    }
+    &:nth-child(8) {
+      transition-delay: calc(var(--header-pre-delay) + (var(--header-delay) * 8));
+    }
   }
 }
 
@@ -332,14 +408,30 @@ watchEffect(() => {
       opacity var(--header-duration) var(--header-ease),
       translate var(--header-duration) var(--header-ease);
 
-    &:nth-child(1) { transition-delay: calc(var(--header-delay) * 1);}
-    &:nth-child(2) { transition-delay: calc(var(--header-delay) * 2);}
-    &:nth-child(3) { transition-delay: calc(var(--header-delay) * 3);}
-    &:nth-child(4) { transition-delay: calc(var(--header-delay) * 4);}
-    &:nth-child(5) { transition-delay: calc(var(--header-delay) * 5);}
-    &:nth-child(6) { transition-delay: calc(var(--header-delay) * 6);}
-    &:nth-child(7) { transition-delay: calc(var(--header-delay) * 7);}
-    &:nth-child(8) { transition-delay: calc(var(--header-delay) * 8);}
+    &:nth-child(1) {
+      transition-delay: calc(var(--header-delay) * 1);
+    }
+    &:nth-child(2) {
+      transition-delay: calc(var(--header-delay) * 2);
+    }
+    &:nth-child(3) {
+      transition-delay: calc(var(--header-delay) * 3);
+    }
+    &:nth-child(4) {
+      transition-delay: calc(var(--header-delay) * 4);
+    }
+    &:nth-child(5) {
+      transition-delay: calc(var(--header-delay) * 5);
+    }
+    &:nth-child(6) {
+      transition-delay: calc(var(--header-delay) * 6);
+    }
+    &:nth-child(7) {
+      transition-delay: calc(var(--header-delay) * 7);
+    }
+    &:nth-child(8) {
+      transition-delay: calc(var(--header-delay) * 8);
+    }
   }
 
   .header.is-ready .header__navigation :deep(ul li) {

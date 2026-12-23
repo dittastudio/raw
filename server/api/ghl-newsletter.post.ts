@@ -54,8 +54,7 @@ export default defineEventHandler(async (event) => {
     })
 
     return response
-  }
-  catch (error: any) {
+  } catch (error: any) {
     throw createError({
       statusCode: 500,
       statusMessage: `Failed to upsert contact: ${error.message}`,

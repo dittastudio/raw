@@ -13,7 +13,7 @@ interface Props {
 }
 
 const { title, people, accent } = defineProps<Props>()
-const peoples = computed(() => people?.filter(person => typeof person !== 'string'))
+const peoples = computed(() => people?.filter((person) => typeof person !== 'string'))
 const container = useTemplateRef('container')
 
 onMounted(async () => {
@@ -25,28 +25,32 @@ onMounted(async () => {
     return
   }
 
-  gsap.fromTo(items, {
-    opacity: 0,
-    scale: 0.75,
-    filter: 'blur(5px)',
-    transformOrigin: 'left center',
-  }, {
-    opacity: 1,
-    scale: 1,
-    filter: 'blur(0px)',
-    duration: 1.5,
-    ease: 'expo.out',
-    stagger: {
-      amount: 0.9,
+  gsap.fromTo(
+    items,
+    {
+      opacity: 0,
+      scale: 0.75,
+      filter: 'blur(5px)',
+      transformOrigin: 'left center',
     },
-    scrollTrigger: {
-      trigger: container.value,
-      start: 'top 80%',
-      end: 'bottom 50%',
-      scrub: 1,
-      markers: false,
+    {
+      opacity: 1,
+      scale: 1,
+      filter: 'blur(0px)',
+      duration: 1.5,
+      ease: 'expo.out',
+      stagger: {
+        amount: 0.9,
+      },
+      scrollTrigger: {
+        trigger: container.value,
+        start: 'top 80%',
+        end: 'bottom 50%',
+        scrub: 1,
+        markers: false,
+      },
     },
-  })
+  )
 })
 </script>
 
@@ -64,26 +68,12 @@ onMounted(async () => {
 
     <ul
       v-if="peoples?.length"
-      class="
-        flex
-        flex-wrap
-        -ml-(--app-inner-gutter)
-        gap-y-(--app-inner-gutter)
-      "
+      class="flex flex-wrap -ml-(--app-inner-gutter) gap-y-(--app-inner-gutter)"
     >
       <li
         v-for="(person, index) in peoples"
         :key="index"
-        class="
-          pl-(--app-inner-gutter)
-          w-1/2
-          @2xl:w-1/3
-          @4xl:w-1/4
-          @6xl:w-1/5
-          @7xl:w-1/6
-          first:ml-auto
-          last:mr-auto
-        "
+        class="pl-(--app-inner-gutter) w-1/2 @2xl:w-1/3 @4xl:w-1/4 @6xl:w-1/5 @7xl:w-1/6 first:ml-auto last:mr-auto"
       >
         <CardPerson
           v-if="person"

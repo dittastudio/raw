@@ -12,13 +12,19 @@ const decide = (decision: 'accept' | 'decline') => {
   if (decision === 'accept') {
     appStore.setAcceptedCookies(true)
     initialize()
-  }
-  else {
+  } else {
     appStore.setAcceptedCookies(false)
   }
 
   cookiesDialog.value?.close()
 }
+
+// Returning visitors who already accepted don't see the dialog, so start gtag for them here.
+onMounted(() => {
+  if (appStore.cookieConsent === 'accepted' && !storyblokEditor(route.query)) {
+    initialize()
+  }
+})
 
 const globalClasses = computed(() => ({
   'is-storyblok-editor': storyblokEditor(route.query),
@@ -31,14 +37,17 @@ useHead({
 })
 
 useSeoMeta({
-  titleTemplate: title => (title ? `${title} - RAW` : 'RAW'),
+  titleTemplate: (title) => (title ? `${title} - RAW` : 'RAW'),
   robots: 'index, follow',
 })
 
-watch(() => route.fullPath, async () => {
-  await wait(500)
-  appStore.setHeaderMenu(false)
-})
+watch(
+  () => route.fullPath,
+  async () => {
+    await wait(500)
+    appStore.setHeaderMenu(false)
+  },
+)
 </script>
 
 <template>
@@ -77,13 +86,11 @@ watch(() => route.fullPath, async () => {
         :immediate="!appStore.hasDecidedCookies"
       >
         <div class="flex flex-col gap-5 items-start">
-          <h6 class="type-h4 text-pretty">
-            Cookies
-          </h6>
+          <h6 class="type-h4 text-pretty">Cookies</h6>
 
           <p class="type-p">
-            We use cookies to personalise content and ads. You consent to our cookies if you continue to use our website.
-            Read our
+            We use cookies to personalise content and ads. You consent to our cookies if you continue to use our
+            website. Read our
             <NuxtLink
               to="/privacy-policy"
               class="text-link"

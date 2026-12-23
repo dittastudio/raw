@@ -7,7 +7,7 @@ function parseOrigins(value: string | undefined) {
 
   return value
     .split(',')
-    .map(v => v.trim())
+    .map((v) => v.trim())
     .filter(Boolean)
 }
 

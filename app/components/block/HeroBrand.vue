@@ -39,35 +39,11 @@ onBeforeUnmount(stopSlideRotation)
 <template>
   <div
     v-editable="block"
-    class="
-      hero
-      relative
-      overflow-hidden
-      w-full
-      h-screen
-      flex
-      flex-col
-      items-center
-      justify-center
-      text-offblack
-    "
+    class="hero relative overflow-hidden w-full h-screen flex flex-col items-center justify-center text-offblack"
     :class="activeSlide === 2 ? 'is-slide-2' : 'is-slide-1'"
   >
     <div
-      class="
-        @container/hero
-        z-1
-        wrapper-max
-        pt-60
-        pb-50
-        flex
-        flex-col
-        items-center
-        justify-center
-        gap-10
-        text-center
-        size-full
-      "
+      class="@container/hero z-1 wrapper-max pt-60 pb-50 flex flex-col items-center justify-center gap-10 text-center size-full"
     >
       <EffectTextReveal
         v-if="storyblokRichTextContent(block.headline) || storyblokRichTextContent(block.headline_2)"
@@ -121,7 +97,12 @@ onBeforeUnmount(stopSlideRotation)
       }"
     >
       <NuxtImg
-        v-if="media && isImageComponent(media) && media.image?.filename && storyblokAssetType(media.image.filename) === 'image'"
+        v-if="
+          media &&
+          isImageComponent(media) &&
+          media.image?.filename &&
+          storyblokAssetType(media.image.filename) === 'image'
+        "
         class="block size-full object-cover"
         :src="media.image.filename"
         :alt="media.image.alt || ''"
@@ -141,12 +122,16 @@ onBeforeUnmount(stopSlideRotation)
         v-else-if="media && isMuxVideoAutoplayComponent(media) && media.video?.playbackId"
         :playback-id="media.video.playbackId"
         :is-cover="true"
-        :poster="media.poster?.filename ? storyblokImage(media.poster.filename, {
-          width: 1600,
-          height: 900,
-          format: 'webp',
-          quality: 80,
-        }) : null"
+        :poster="
+          media.poster?.filename
+            ? storyblokImage(media.poster.filename, {
+                width: 1600,
+                height: 900,
+                format: 'webp',
+                quality: 80,
+              })
+            : null
+        "
         playsinline
         autoplay
         muted

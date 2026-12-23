@@ -7,10 +7,7 @@ interface Props {
   theme?: Themes
 }
 
-const {
-  tag = 'section',
-  theme = 'light',
-} = defineProps<Props>()
+const { tag = 'section', theme = 'light' } = defineProps<Props>()
 
 const appStore = useAppStore()
 const el = useTemplateRef<HTMLElement>('el')

@@ -27,18 +27,7 @@ const goTo = (index: number) => {
       @click="goTo(dot)"
     >
       <span
-        class="
-          block
-          size-2.5
-          rounded-full
-          border
-          border-solid
-          border-current
-          transition-colors
-          duration-200
-          ease-smooth
-          bg-current
-        "
+        class="block size-2.5 rounded-full border border-solid border-current transition-colors duration-200 ease-smooth bg-current"
         :class="dot === currentDot ? 'bg-current' : 'bg-transparent'"
       />
     </button>

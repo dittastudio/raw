@@ -63,7 +63,12 @@ const setSizes = computed(() => {
       </figcaption>
 
       <NuxtImg
-        v-if="media && isImageComponent(media) && media.image?.filename && storyblokAssetType(media.image.filename) === 'image'"
+        v-if="
+          media &&
+          isImageComponent(media) &&
+          media.image?.filename &&
+          storyblokAssetType(media.image.filename) === 'image'
+        "
         class="block size-full object-cover"
         :src="media.image.filename"
         :alt="media.image.alt || ''"
@@ -77,12 +82,16 @@ const setSizes = computed(() => {
         v-else-if="media && isMuxVideoAutoplayComponent(media) && media.video?.playbackId"
         class="block size-full object-cover"
         :playback-id="media.video.playbackId"
-        :poster="media.poster?.filename ? storyblokImage(media.poster.filename, {
-          width: 1600,
-          height: 900,
-          format: 'webp',
-          quality: 80,
-        }) : null"
+        :poster="
+          media.poster?.filename
+            ? storyblokImage(media.poster.filename, {
+                width: 1600,
+                height: 900,
+                format: 'webp',
+                quality: 80,
+              })
+            : null
+        "
         playsinline
         autoplay
         muted
@@ -92,16 +101,20 @@ const setSizes = computed(() => {
       <UiMuxVideo
         v-else-if="media && isMuxVideoPlayerComponent(media) && media.video?.playbackId"
         class="block size-full object-cover"
-        :accent-color="getThemeColors[(block.accent) as Themes || 'green'].background"
+        :accent-color="getThemeColors[(block.accent as Themes) || 'green'].background"
         :name="media?.name"
         :data-capture="media?.data_capture"
         :playback-id="media.video.playbackId"
-        :poster="media.poster?.filename ? storyblokImage(media.poster.filename, {
-          width: 1600,
-          height: 900,
-          format: 'webp',
-          quality: 80,
-        }) : null"
+        :poster="
+          media.poster?.filename
+            ? storyblokImage(media.poster.filename, {
+                width: 1600,
+                height: 900,
+                format: 'webp',
+                quality: 80,
+              })
+            : null
+        "
         playsinline
         controls
       />

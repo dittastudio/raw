@@ -15,11 +15,11 @@ const carouselRef = useTemplateRef<Carousel>('carouselFade')
 const isSmBreakpoint = '600px'
 
 const projects = computed(() => {
-  const currentProjects = ((block.projects ?? []) as Relation<'project'>[]).filter(item => typeof item !== 'string')
+  const currentProjects = ((block.projects ?? []) as Relation<'project'>[]).filter((item) => typeof item !== 'string')
 
-  const newProjects = currentProjects.map(project => ({
+  const newProjects = currentProjects.map((project) => ({
     ...project,
-    logoMaxWidth: project.content.blocks?.find(block => block.component === 'block_hero')?.max_width,
+    logoMaxWidth: project.content.blocks?.find((block) => block.component === 'block_hero')?.max_width,
   }))
 
   return newProjects
@@ -55,7 +55,13 @@ const projects = computed(() => {
           class="block relative size-full isolate aspect-10/16 sm:aspect-video md:min-h-160 max-h-[calc(100svh-var(--app-header-height))]"
         >
           <template v-if="item.content.preview_media?.[0]">
-            <picture v-if="isImageComponent(item.content.preview_media[0]) && item.content.preview_media[0].image?.filename && storyblokAssetType(item.content.preview_media[0].image.filename) === 'image'">
+            <picture
+              v-if="
+                isImageComponent(item.content.preview_media[0]) &&
+                item.content.preview_media[0].image?.filename &&
+                storyblokAssetType(item.content.preview_media[0].image.filename) === 'image'
+              "
+            >
               <MediaSource
                 :media="`(min-width: ${isSmBreakpoint})`"
                 :width="16"
@@ -76,15 +82,22 @@ const projects = computed(() => {
             </picture>
 
             <UiMuxVideo
-              v-else-if="isMuxVideoAutoplayComponent(item.content.preview_media[0]) && item.content.preview_media[0].video?.playbackId"
+              v-else-if="
+                isMuxVideoAutoplayComponent(item.content.preview_media[0]) &&
+                item.content.preview_media[0].video?.playbackId
+              "
               :playback-id="item.content.preview_media[0].video.playbackId"
               :is-cover="true"
-              :poster="item.content.preview_media[0].poster?.filename ? storyblokImage(item.content.preview_media[0].poster.filename, {
-                width: 1600,
-                height: 900,
-                format: 'webp',
-                quality: 80,
-              }) : null"
+              :poster="
+                item.content.preview_media[0].poster?.filename
+                  ? storyblokImage(item.content.preview_media[0].poster.filename, {
+                      width: 1600,
+                      height: 900,
+                      format: 'webp',
+                      quality: 80,
+                    })
+                  : null
+              "
               playsinline
               autoplay
               muted
@@ -93,22 +106,14 @@ const projects = computed(() => {
           </template>
 
           <div
-            class="
-              carousel__copy
-              absolute
-              inset-0
-              pt-(--app-outer-gutter)
-              pb-[calc(var(--app-outer-gutter)*3)]
-              xl:pb-40
-              flex
-              flex-col
-              justify-end
-              z-1
-            "
+            class="carousel__copy absolute inset-0 pt-(--app-outer-gutter) pb-[calc(var(--app-outer-gutter)*3)] xl:pb-40 flex flex-col justify-end z-1"
           >
             <div class="wrapper-max text-offwhite text-balance size-full flex flex-col items-start justify-between">
               <div
-                v-if="item.content.preview_logo?.filename && storyblokAssetType(item.content.preview_logo.filename) === 'image'"
+                v-if="
+                  item.content.preview_logo?.filename &&
+                  storyblokAssetType(item.content.preview_logo.filename) === 'image'
+                "
                 class="w-full flex items-start justify-start"
               >
                 <img
@@ -122,7 +127,7 @@ const projects = computed(() => {
                   :src="item.content.preview_logo.filename"
                   :alt="item.content.preview_logo.alt || block.title || item.content?.preview_text || ''"
                   loading="lazy"
-                >
+                />
 
                 <NuxtImg
                   v-else
@@ -174,11 +179,15 @@ const projects = computed(() => {
             aria-label="Next Project"
             @click="carouselRef?.next()"
           >
-            <IconArrow class="size-8 fill-current rotate-180 group-hover:scale-105 transition-[scale] duration-200 ease-out" />
+            <IconArrow
+              class="size-8 fill-current rotate-180 group-hover:scale-105 transition-[scale] duration-200 ease-out"
+            />
           </button>
         </div>
 
-        <div class="absolute bottom-0 left-0 right-0 z-1 wrapper-max pb-[calc(var(--app-outer-gutter)*1.25)] xl:pb-20 pointer-events-none">
+        <div
+          class="absolute bottom-0 left-0 right-0 z-1 wrapper-max pb-[calc(var(--app-outer-gutter)*1.25)] xl:pb-20 pointer-events-none"
+        >
           <div class="pointer-events-auto">
             <UiCarouselDots class="text-offwhite" />
           </div>
@@ -193,7 +202,7 @@ const projects = computed(() => {
 
 .carousel__copy {
   &::before {
-    content: "";
+    content: '';
     position: absolute;
     bottom: 0;
     left: 0;
@@ -209,7 +218,7 @@ const projects = computed(() => {
 
     @variant 2xl {
       background: radial-gradient(
-        50% 75% at calc(50vw - (var(--breakpoint-2xl)/2)) bottom,
+        50% 75% at calc(50vw - (var(--breakpoint-2xl) / 2)) bottom,
         --alpha(var(--color-black) / 60%) 0%,
         --alpha(var(--color-black) / 0%) 100%
       );

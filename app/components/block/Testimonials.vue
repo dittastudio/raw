@@ -25,7 +25,12 @@ const carouselRef = useTemplateRef<Carousel>('carouselFade')
       class="absolute inset-0 -z-1"
     >
       <NuxtImg
-        v-if="media && isImageComponent(media) && media.image?.filename && storyblokAssetType(media.image.filename) === 'image'"
+        v-if="
+          media &&
+          isImageComponent(media) &&
+          media.image?.filename &&
+          storyblokAssetType(media.image.filename) === 'image'
+        "
         class="block size-full object-cover"
         :src="media.image.filename"
         :alt="media.image.alt || ''"
@@ -47,12 +52,16 @@ const carouselRef = useTemplateRef<Carousel>('carouselFade')
         v-else-if="media && isMuxVideoAutoplayComponent(media) && media.video?.playbackId"
         :playback-id="media.video.playbackId"
         :is-cover="true"
-        :poster="media.poster?.filename ? storyblokImage(media.poster.filename, {
-          width: 1600,
-          height: 900,
-          format: 'webp',
-          quality: 80,
-        }) : null"
+        :poster="
+          media.poster?.filename
+            ? storyblokImage(media.poster.filename, {
+                width: 1600,
+                height: 900,
+                format: 'webp',
+                quality: 80,
+              })
+            : null
+        "
         playsinline
         autoplay
         muted
@@ -81,9 +90,7 @@ const carouselRef = useTemplateRef<Carousel>('carouselFade')
               {{ item.name }}
             </span>
 
-            <cite>
-              @ {{ item.desc }}
-            </cite>
+            <cite> @ {{ item.desc }} </cite>
           </footer>
         </blockquote>
       </template>
@@ -105,7 +112,9 @@ const carouselRef = useTemplateRef<Carousel>('carouselFade')
             aria-label="Next Testimonial"
             @click="carouselRef?.next()"
           >
-            <IconArrow class="size-8 fill-current rotate-180 group-hover:scale-105 transition-[scale] duration-200 ease-out" />
+            <IconArrow
+              class="size-8 fill-current rotate-180 group-hover:scale-105 transition-[scale] duration-200 ease-out"
+            />
           </button>
         </div>
 
