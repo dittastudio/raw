@@ -133,12 +133,10 @@ const form = useTemplateRef('form')
             </li>
 
             <li>
-              <!-- Explicit rel stops NuxtLink adding noreferrer, which would hide RAW as the referrer. -->
               <NuxtLink
                 class="hover:opacity-60 transition-opacity duration-200 ease-out p-1 -m-1"
                 to="https://ditta.studio/"
                 target="_blank"
-                rel="nofollow"
               >
                 Made by ditta
                 <span class="sr-only">(opens in a new tab)</span>
